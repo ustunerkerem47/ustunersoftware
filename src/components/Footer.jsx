@@ -21,6 +21,8 @@ export default function Footer() {
               <Link to="/huma">HÜMA</Link>
               <Link to="/defteria">Defteria</Link>
               <a href="/ala/">ALÂ</a>
+              <a href="/netliq/">Netliq</a>
+              <a href="/dersliq/">Dersliq</a>
               <Link to="/#vega">VEGA</Link>
             </div>
             <div>

@@ -73,6 +73,20 @@ const tr = {
       open: 'Tarayıcıda aç',
       privacy: 'Gizlilik',
     },
+    netliq: {
+      kind: 'Kişisel sınav koçu',
+      tagline: 'Her denemede bir adım önde.',
+      text: 'YKS, LGS ve KPSS denemelerinizi girin. Netliq netinizi hesaplasın, zayıf derslerinizi göstersin, hedefinize ne kadar kaldığını söylesin.',
+      status: 'Web’de deneme sürümü · Android hazırlanıyor',
+      open: 'Tarayıcıda aç',
+    },
+    dersliq: {
+      kind: 'Öğretmenler için',
+      tagline: 'Sınavı hazırlayın, gerisi bizde.',
+      text: 'Soru bankası, A/B/C/D kitapçıklar, dizgili PDF, telefonla optik okuma ve sınıf paneli. Hepsi tek programda.',
+      status: 'Web’de deneme sürümü · Android ve Windows hazırlanıyor',
+      open: 'Tarayıcıda aç',
+    },
     vega: {
       kind: 'Masaüstü yapay zekâ asistanı',
       tagline: 'Bilgisayarınız, sesinizle.',
@@ -468,6 +482,20 @@ const en = {
       status: 'Live on the web · Android coming soon',
       open: 'Open in browser',
       privacy: 'Privacy',
+    },
+    netliq: {
+      kind: 'Personal exam coach',
+      tagline: 'One step ahead, every mock exam.',
+      text: 'Enter your YKS, LGS and KPSS mock exams. Netliq calculates your net score, shows your weak subjects and tells you how far you are from your goal.',
+      status: 'Beta on the web · Android coming soon',
+      open: 'Open in browser',
+    },
+    dersliq: {
+      kind: 'For teachers',
+      tagline: 'Prepare the exam, we handle the rest.',
+      text: 'Question bank, A/B/C/D booklets, typeset PDF, optical form reading with your phone and a class panel. All in one program.',
+      status: 'Beta on the web · Android and Windows coming soon',
+      open: 'Open in browser',
     },
     vega: {
       kind: 'Desktop AI assistant',

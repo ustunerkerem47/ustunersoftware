@@ -137,6 +137,61 @@ export default function Home() {
         </Rise>
       </section>
 
+      <section className="duo" id="netliq">
+        <Reveal className="half half-netliq">
+          <small className="kind">{h.netliq.kind}</small>
+          <h3>Netliq</h3>
+          <p className="half-tag">{h.netliq.tagline}</p>
+          <p className="half-text">{h.netliq.text}</p>
+
+          <div className="btns center">
+            <a className="btn primary" href="/netliq/">
+              {h.netliq.open}
+            </a>
+          </div>
+
+          <Status kind="beta">{h.netliq.status}</Status>
+
+          <div className="net-grafik" aria-hidden="true">
+            {[38, 46, 42, 55, 61, 58, 70, 78].map((y, k) => (
+              <b key={k} style={{ height: `${y}%` }} />
+            ))}
+            <span className="net-hedef" />
+          </div>
+        </Reveal>
+
+        <Reveal className="half half-dersliq" delay={0.08}>
+          <span id="dersliq" className="capa" />
+          <small className="kind">{h.dersliq.kind}</small>
+          <h3>Dersliq</h3>
+          <p className="half-tag">{h.dersliq.tagline}</p>
+          <p className="half-text">{h.dersliq.text}</p>
+
+          <div className="btns center">
+            <a className="btn dark" href="/dersliq/">
+              {h.dersliq.open}
+            </a>
+          </div>
+
+          <Status kind="beta" tone="on-light">
+            {h.dersliq.status}
+          </Status>
+
+          <div className="optik" aria-hidden="true">
+            {[1, 3, 0, 2, 1].map((dogru, satir) => (
+              <span key={satir}>
+                <em>{satir + 1}</em>
+                {['A', 'B', 'C', 'D'].map((harf, k) => (
+                  <i key={harf} className={k === dogru ? 'dolu' : ''}>
+                    {harf}
+                  </i>
+                ))}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
       <section className="duo" id="vega">
         <Reveal className="half half-vega">
           <small className="kind">{h.vega.kind}</small>
