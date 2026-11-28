@@ -17,13 +17,15 @@ function Block({ b }) {
   return null
 }
 
+const GERI = { huma: '/huma', defteria: '/defteria', netliq: '/#netliq', dersliq: '/#dersliq' }
+
 export default function Legal({ doc }) {
   const { l, t } = useLang()
   const d = l[doc]
   return (
     <article className="legal">
       <div className="wrap narrow">
-        <Link className="legal-back" to={doc.startsWith('huma') ? '/huma' : '/defteria'}>← {d.eyebrow}</Link>
+        <Link className="legal-back" to={GERI[doc.replace(/(Privacy|Deletion)$/, '')]}>← {d.eyebrow}</Link>
         <h1>{d.title}</h1>
         <p className="legal-date">{d.updated}</p>
         <p className="legal-intro"><Rich text={d.intro} /></p>

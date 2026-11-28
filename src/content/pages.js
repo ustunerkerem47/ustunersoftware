@@ -37,6 +37,26 @@ export const pages = [
     tr: { title: 'Defteria hesap ve veri silme | Üstüner Software', desc: 'Defteria hesabınızı ve bulut verilerinizi silme adımları.' },
     en: { title: 'Delete your Defteria account | Üstüner Software', desc: 'How to delete your Defteria account and cloud data.' },
   },
+  {
+    path: '/gizlilik/netliq', og: 'og/ustuner-software.png', legal: 'netliqPrivacy', low: true,
+    tr: { title: 'Netliq Gizlilik Politikası | Üstüner Software', desc: 'Netliq sınav koçu uygulamasının gizlilik politikası.' },
+    en: { title: 'Netliq Privacy Policy | Üstüner Software', desc: 'Privacy policy of the Netliq exam coach app.' },
+  },
+  {
+    path: '/gizlilik/dersliq', og: 'og/ustuner-software.png', legal: 'dersliqPrivacy', low: true,
+    tr: { title: 'Dersliq Gizlilik Politikası | Üstüner Software', desc: 'Dersliq sınav ve sınıf programının gizlilik politikası.' },
+    en: { title: 'Dersliq Privacy Policy | Üstüner Software', desc: 'Privacy policy of the Dersliq exam and class program.' },
+  },
+  {
+    path: '/hesap-silme/netliq', og: 'og/ustuner-software.png', legal: 'netliqDeletion', low: true,
+    tr: { title: 'Netliq hesap ve veri silme | Üstüner Software', desc: 'Netliq verilerinizi ve Üstüner Hesabınızı silme adımları.' },
+    en: { title: 'Delete your Netliq data | Üstüner Software', desc: 'How to delete your Netliq data and Üstüner Account.' },
+  },
+  {
+    path: '/hesap-silme/dersliq', og: 'og/ustuner-software.png', legal: 'dersliqDeletion', low: true,
+    tr: { title: 'Dersliq hesap ve veri silme | Üstüner Software', desc: 'Dersliq verilerinizi ve Üstüner Hesabınızı silme adımları.' },
+    en: { title: 'Delete your Dersliq data | Üstüner Software', desc: 'How to delete your Dersliq data and Üstüner Account.' },
+  },
 ]
 
 export const pageFor = (path) => pages.find((p) => p.path === path)

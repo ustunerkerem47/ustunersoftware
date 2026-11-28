@@ -29,6 +29,8 @@ export default function Footer() {
               <h4>{f.support}</h4>
               <Link to="/huma/hesap-silme">{f.humaDeletion}</Link>
               <Link to="/defteria/hesap-silme">{f.defteriaDeletion}</Link>
+              <Link to="/hesap-silme/netliq">{f.netliqDeletion}</Link>
+              <Link to="/hesap-silme/dersliq">{f.dersliqDeletion}</Link>
               <a href={joinMail(t.home.team.mailSubject)}>{f.join}</a>
               <Link to="/#iletisim">{f.contact}</Link>
             </div>
@@ -37,6 +39,8 @@ export default function Footer() {
               <Link to="/gizlilik/huma">{f.humaPrivacy}</Link>
               <Link to="/gizlilik/defteria">{f.defteriaPrivacy}</Link>
               <a href="/ala/gizlilik/">{f.alaPrivacy}</a>
+              <Link to="/gizlilik/netliq">{f.netliqPrivacy}</Link>
+              <Link to="/gizlilik/dersliq">{f.dersliqPrivacy}</Link>
             </div>
           </div>
         </div>

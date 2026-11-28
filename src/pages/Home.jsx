@@ -148,6 +148,9 @@ export default function Home() {
             <a className="btn primary" href="/netliq/">
               {h.netliq.open}
             </a>
+            <Link className="btn ghost" to="/gizlilik/netliq">
+              {h.ala.privacy}
+            </Link>
           </div>
 
           <Status kind="beta">{h.netliq.status}</Status>
@@ -171,6 +174,9 @@ export default function Home() {
             <a className="btn dark" href="/dersliq/">
               {h.dersliq.open}
             </a>
+            <Link className="btn ghost-dark" to="/gizlilik/dersliq">
+              {h.ala.privacy}
+            </Link>
           </div>
 
           <Status kind="beta" tone="on-light">

@@ -1,3 +1,5 @@
+import { egitimYasal } from './legal-egitim.js'
+
 const tr = {
   humaPrivacy: {
     eyebrow: 'HÜMA',
@@ -346,4 +348,4 @@ const en = {
   },
 }
 
-export const legal = { tr, en }
+export const legal = { tr: { ...tr, ...egitimYasal.tr }, en: { ...en, ...egitimYasal.en } }
