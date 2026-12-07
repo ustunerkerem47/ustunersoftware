@@ -59,8 +59,8 @@ export default function Home() {
             <Link className="btn primary" to="/huma">
               {t.common.more}
             </Link>
-            <a className="btn ghost" href={site.huma.apk}>
-              {t.common.download}
+            <a className="play-badge" href={site.huma.play} target="_blank" rel="noopener">
+              <img src="/google-play-rozet.png" alt={t.common.playBadge} width="160" height="48" />
             </a>
           </div>
 

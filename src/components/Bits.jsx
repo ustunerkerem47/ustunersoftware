@@ -36,7 +36,7 @@ export function DownloadBox({ app, light }) {
       <div className="dl-btns">
         <a className="btn primary" href={site[app].apk}>{t.common.downloadApk}</a>
         {site[app].play
-          ? <a className="btn ghost" href={site[app].play}>{t.common.play}</a>
+          ? <a className="play-badge" href={site[app].play} target="_blank" rel="noopener"><img src="/google-play-rozet.png" alt={t.common.playBadge} width="160" height="48" /></a>
           : <span className="btn ghost off">{t.common.playSoon}</span>}
       </div>
       <small className="dl-note">{t.app.boxNote}</small>

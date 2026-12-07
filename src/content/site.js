@@ -3,7 +3,7 @@ export const site = {
   name: 'Üstüner Software',
   url: 'https://ustunersoftware.com.tr',
   email: 'ustunersoftware@gmail.com',
-  huma: { apk: '/indir/huma', play: '' },
+  huma: { apk: '/indir/huma', play: 'https://play.google.com/store/apps/details?id=app.huma.messenger' },
   defteria: { apk: '/indir/defteria', play: '' },
 }
 
@@ -30,6 +30,7 @@ const tr = {
     downloadApk: 'APK indir',
     playSoon: "Google Play'e hazırlanıyor",
     play: "Google Play'de açın",
+    playBadge: "Google Play'den indirin",
     version: 'Sürüm',
     size: 'Boyut',
     updated: 'Güncellendi',
@@ -57,7 +58,7 @@ const tr = {
       kind: 'Mesajlaşma ve sosyal',
       tagline: 'Konuşmanın sade hâli.',
       text: 'Sohbetler, aramalar, topluluklar ve Hüma AI. Hepsi tek ve sade bir uygulamada.',
-      status: "Android · Google Play'e hazırlanıyor",
+      status: "Android · Google Play'de yayında",
     },
     defteria: {
       kind: 'Not ve çizim',
@@ -199,7 +200,7 @@ const tr = {
     kind: 'Mesajlaşma ve sosyal uygulama',
     tagline: 'Konuşmanın sade hâli.',
     text: 'Herkes için sade, hızlı ve güvenilir bir mesajlaşma uygulaması. Türkiye’den dünyaya.',
-    status: "Android · Google Play'e hazırlanıyor",
+    status: "Android · Google Play'de yayında",
     features: [
       {
         key: 'chat',
@@ -442,6 +443,7 @@ const en = {
     more: 'Learn more',
     download: 'Download for Android',
     downloadApk: 'Download APK',
+    playBadge: 'Get it on Google Play',
     playSoon: 'Coming to Google Play',
     play: 'Open in Google Play',
     version: 'Version',
@@ -471,7 +473,7 @@ const en = {
       kind: 'Messaging and social',
       tagline: 'Conversation, simplified.',
       text: 'Chats, calls, communities and Hüma AI. All in one simple app.',
-      status: 'Android · Coming to Google Play',
+      status: 'Android · Available on Google Play',
     },
     defteria: {
       kind: 'Notes and drawing',
@@ -613,7 +615,7 @@ const en = {
     kind: 'Messaging and social app',
     tagline: 'Conversation, simplified.',
     text: 'A simple, fast and reliable messaging app for everyone. From Türkiye to the world.',
-    status: 'Android · Coming to Google Play',
+    status: 'Android · Available on Google Play',
     features: [
       {
         key: 'chat',
