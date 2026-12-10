@@ -4,7 +4,7 @@ export const site = {
   url: 'https://ustunersoftware.com.tr',
   email: 'ustunersoftware@gmail.com',
   huma: { apk: '/indir/huma', play: 'https://play.google.com/store/apps/details?id=app.huma.messenger' },
-  defteria: { apk: '/indir/defteria', play: '' },
+  defteria: { apk: '/indir/defteria', play: 'https://play.google.com/store/apps/details?id=com.ustunersoftware.defteria' },
 }
 
 export const joinMail = (subject) =>
@@ -64,7 +64,7 @@ const tr = {
       kind: 'Not ve çizim',
       tagline: 'Kalem kâğıt kadar doğal.',
       text: 'Kalemle yazın, PDF’lerin üzerine not alın, el yazınızı metne çevirin. Ücretsiz ve reklamsız.',
-      status: "Android'de deneme sürümü",
+      status: "Android · Google Play'de yayında",
     },
     ala: {
       kind: 'Fizik ve kimya deneyleri',
@@ -292,7 +292,7 @@ const tr = {
     kind: 'Not ve çizim uygulaması',
     tagline: 'Kalem kâğıt kadar doğal.',
     text: 'Tablet ve telefon için ücretsiz ve reklamsız bir not uygulaması. Kalemle de, klavyeyle de.',
-    status: "Android'de deneme sürümü",
+    status: "Android · Google Play'de yayında",
     features: [
       {
         key: 'pen',
@@ -479,7 +479,7 @@ const en = {
       kind: 'Notes and drawing',
       tagline: 'As natural as pen and paper.',
       text: 'Write with a pen, take notes on PDFs and turn your handwriting into text. Free and ad-free.',
-      status: 'Beta on Android',
+      status: 'Android · Available on Google Play',
     },
     ala: {
       kind: 'Physics and chemistry labs',
@@ -707,7 +707,7 @@ const en = {
     kind: 'Notes and drawing app',
     tagline: 'As natural as pen and paper.',
     text: 'A free, ad-free notes app for tablets and phones. With a pen or a keyboard.',
-    status: 'Beta on Android',
+    status: 'Android · Available on Google Play',
     features: [
       {
         key: 'pen',

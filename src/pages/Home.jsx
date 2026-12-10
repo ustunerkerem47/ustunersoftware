@@ -91,12 +91,12 @@ export default function Home() {
             <Link className="btn dark" to="/defteria">
               {t.common.more}
             </Link>
-            <a className="btn ghost-dark" href={site.defteria.apk}>
-              {t.common.download}
+            <a className="play-badge" href={site.defteria.play} target="_blank" rel="noopener">
+              <img src="/google-play-rozet.png" alt={t.common.playBadge} width="160" height="48" />
             </a>
           </div>
 
-          <Status kind="beta" tone="on-light">
+          <Status kind="live" tone="on-light">
             {h.defteria.status}
           </Status>
         </Reveal>

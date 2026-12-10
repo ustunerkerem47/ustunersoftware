@@ -15,7 +15,7 @@ export default function AppPage({ app, name, Device, renderScreen, heroScreen, l
           <h1 className="tile-title xl">{name}</h1>
           <p className="tile-tag">{c.tagline}</p>
           <p className="tile-text">{c.text}</p>
-          <Status kind={app === 'huma' ? 'live' : 'beta'} tone={light ? 'on-light' : ''}>{c.status}</Status>
+          <Status kind={app === 'huma' || app === 'defteria' ? 'live' : 'beta'} tone={light ? 'on-light' : ''}>{c.status}</Status>
         </Reveal>
         <Reveal delay={0.1} className="dl-wrap"><DownloadBox app={app} light={light} /></Reveal>
         <Rise className={`stage ${Device.kind}`}>
