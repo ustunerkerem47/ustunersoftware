@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import { Wordmark } from './Logo.jsx'
 import { useLang } from '../i18n.jsx'
 import { site, joinMail } from '../content/site.js'
+import { web } from '../content/websitesi.js'
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const f = t.footer
   const year = 2026
   return (
@@ -24,6 +25,7 @@ export default function Footer() {
               <a href="/netliq/">Netliq</a>
               <a href="/dersliq/">Dersliq</a>
               <Link to="/#vega">VEGA</Link>
+              <Link to="/web-sitesi">{web[lang].nav}</Link>
             </div>
             <div>
               <h4>{f.support}</h4>

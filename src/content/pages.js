@@ -18,6 +18,12 @@ export const pages = [
     en: { title: 'Defteria — Handwritten notes and PDF markup | Üstüner Software', desc: 'Defteria: write with a pen on tablets and phones, mark up PDFs and turn Turkish handwriting into text. Free and ad-free.' },
   },
   {
+    path: '/web-sitesi',
+    og: 'og/ustuner-software.png',
+    tr: { title: 'Web sitesi yaptırın | Üstüner Software', desc: 'İşletmeniz için size özel web sitesi. Tek sayfa 1.500 TL, kurumsal site 3.000 TL, geniş kurumsal site 5.000 TL. Tek seferlik ödeme, revizyon hakkı.' },
+    en: { title: 'Website design for businesses | Üstüner Software', desc: 'Custom websites for businesses. One-page site 1,500 TL, business site 3,000 TL, large business site 5,000 TL. One-time payment with revisions.' },
+  },
+  {
     path: '/gizlilik/huma', og: 'og/huma.png', legal: 'humaPrivacy', low: true,
     tr: { title: 'HÜMA Gizlilik Politikası | Üstüner Software', desc: 'HÜMA uygulamasının gizlilik politikası.' },
     en: { title: 'HÜMA Privacy Policy | Üstüner Software', desc: 'Privacy policy of the HÜMA app.' },

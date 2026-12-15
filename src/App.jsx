@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import Huma from './pages/Huma.jsx'
 import Defteria from './pages/Defteria.jsx'
 import Legal from './pages/Legal.jsx'
+import WebSitesi from './pages/WebSitesi.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { pages, pageFor } from './content/pages.js'
 import { useLang } from './i18n.jsx'
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/huma" element={<Huma />} />
           <Route path="/defteria" element={<Defteria />} />
+          <Route path="/web-sitesi" element={<WebSitesi />} />
           {pages.filter((p) => p.legal).map((p) => (
             <Route key={p.path} path={p.path} element={<Legal doc={p.legal} />} />
           ))}

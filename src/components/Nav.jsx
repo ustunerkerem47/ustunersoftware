@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Wordmark } from './Logo.jsx'
 import { useLang } from '../i18n.jsx'
+import { web } from '../content/websitesi.js'
 
 export function LangSwitch() {
   const { lang, setLang, t } = useLang()
@@ -17,7 +18,7 @@ export function LangSwitch() {
 }
 
 export default function Nav() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [open, setOpen] = useState(false)
   const { pathname, hash } = useLocation()
   useEffect(() => setOpen(false), [pathname, hash])
@@ -31,6 +32,7 @@ export default function Nav() {
     { to: '/#netliq', label: 'Netliq' },
     { to: '/#dersliq', label: 'Dersliq' },
     { to: '/#vega', label: t.nav.vega },
+    { to: '/web-sitesi', label: web[lang].nav },
     { to: '/#hakkimizda', label: t.nav.about },
     { to: '/#ekip', label: t.nav.team },
     { to: '/#iletisim', label: t.nav.contact },
