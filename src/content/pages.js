@@ -20,8 +20,8 @@ export const pages = [
   {
     path: '/web-sitesi',
     og: 'og/ustuner-software.png',
-    tr: { title: 'Web sitesi yaptırın | Üstüner Software', desc: 'İşletmeniz için size özel web sitesi. Tek sayfa 1.500 TL, kurumsal site 3.000 TL, geniş kurumsal site 5.000 TL. Tek seferlik ödeme, revizyon hakkı.' },
-    en: { title: 'Website design for businesses | Üstüner Software', desc: 'Custom websites for businesses. One-page site 1,500 TL, business site 3,000 TL, large business site 5,000 TL. One-time payment with revisions.' },
+    tr: { title: 'Web sitesi yaptırın | Üstüner Software', desc: 'İşletmeniz için size özel web sitesi. Tek sayfa 2.000 TL, kurumsal site 3.500 TL, geniş kurumsal site 5.500 TL. Tek seferlik ödeme, revizyon hakkı.' },
+    en: { title: 'Website design for businesses | Üstüner Software', desc: 'Custom websites for businesses. One-page site 2,000 TL, business site 3,500 TL, large business site 5,500 TL. One-time payment with revisions.' },
   },
   {
     path: '/gizlilik/huma', og: 'og/huma.png', legal: 'humaPrivacy', low: true,
