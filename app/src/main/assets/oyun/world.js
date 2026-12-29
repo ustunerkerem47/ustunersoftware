@@ -209,7 +209,8 @@ export const konvoy=PT=>{const s=K.SITES[0],c=Math.cos(s.a),n=Math.sin(s.a);retu
 export function parking(types){const out=[];seed=77;for(const s of spots){if(s.k===2||rnd()>.05||s.n<4)continue;const sd=rnd()<.5?1:-1,o=s.w/2+.15,x=s.x+s.tz*sd*o,z=s.z-s.tx*sd*o,a=Math.atan2(s.tx,s.tz)+(sd>0?0:Math.PI);if(out.some(p=>(p.x-x)**2+(p.z-z)**2<60)||push(x,z,1.4)||push(x+s.tx*1.6,z+s.tz*1.6,1.2)||push(x-s.tx*1.6,z-s.tz*1.6,1.2))continue;let t=0,r=rnd();while(r>types[t][1]&&t<types.length-1){r-=types[t][1];t++}out.push({x,z,a,t,c:rnd()})}
  return out}
 export const solidRect=(x,z,w,d,a)=>poly(rect(x,z,w,d,a));
-export const parkSolid=(p,c)=>poly(rect(p.x+Math.sin(p.a)*c.zc,p.z+Math.cos(p.a)*c.zc,c.w,c.len*.96,p.a));
+export const parkSil=p=>{if(p.kati)p.kati.x0=1e12,p.kati.x1=-1e12};
+export const parkSolid=(p,c)=>p.kati=poly(rect(p.x+Math.sin(p.a)*c.zc,p.z+Math.cos(p.a)*c.zc,c.w,c.len*.96,p.a));
 
 // boş arsalar: yol kenarında, binaya ve yola değmeyen düz parseller. Sıra değişirse kayıtlar bozulur.
 let plotM;

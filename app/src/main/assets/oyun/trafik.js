@@ -24,7 +24,7 @@ export function create(X){const{W,sc,eco:E,n:MAX}=X,L=[],dyn=W.dyn;let gece=0,on
  const hedefHiz=(c,w)=>(w>12?(W.uzak.disarida(c.x,c.z)&&!/^[^ ]+$/.test(yerC(c))?27:14):w>8.5?9.5:6.5)*c.hz;
  const yerC=c=>{if(!(c.yT>0)){c.yT=1.2;c.yr=W.uzak.disarida(c.x,c.z)?W.uzak.yerAdi(c.x,c.z):'-'}return c.yr};
  for(let i=0;i<MAX;i++)L.push({on:false});
- function tick(dt){if(!on){dyn.length=0;dyn.push(...W.ekDyn);return}const[px,pz]=X.pos(),pc=X.car(),drv=X.mode()==='car',f=X.yaw(pc),pv=pc.v.length();sesT-=dt;
+ function tick(dt){if(!on){dyn.length=0;dyn.push(...W.ekDyn,...X.birak());return}const[px,pz]=X.pos(),pc=X.car(),drv=X.mode()==='car',f=X.yaw(pc),pv=pc.v.length();sesT-=dt;
   if((yT-=dt)<0){yT=.25;let k=0;for(const c of L){const d=c.on?hyp(c.x-px,c.z-pz):1e9;if(d>560||c.son&&d>110)c.on=false;if(!c.on&&k++<2)koy(c,c.yeni!==1);c.yeni=1}}
   dyn.length=0;
   for(const c of L){if(!c.on)continue;c.yT-=dt;
@@ -36,13 +36,13 @@ export function create(X){const{W,sc,eco:E,n:MAX}=X,L=[],dyn=W.dyn;let gece=0,on
    {const a=nk(c,Math.min(c.len,c.t+7+c.v*.8)),d=Math.abs(wrap(Math.atan2(a[3],a[4])-c.a));if(d>.12)tv=Math.min(tv,Math.max(3.4,tv*(1-d*.85)))}
    // öndekiler
    const sn=Math.sin(c.a),cs=Math.cos(c.a);let gap=1e9,gv=0;const bak=(x,z,vx,vz,hl,hw)=>{const dx=x-c.x,dz=z-c.z,l=dx*sn+dz*cs,y=Math.abs(dx*cs-dz*sn);if(l>0&&l<14+c.v*2.6&&y<c.hw+hw+.35+l*.012){const g=l-c.hl-hl;if(g<gap){gap=g;gv=vx*sn+vz*cs}}};
-   for(const o of L)if(o!==c&&o.on)bak(o.x,o.z,o.vur>0?0:Math.sin(o.a)*o.v,o.vur>0?0:Math.cos(o.a)*o.v,o.hl,o.hw);for(const o of W.ekDyn)bak(o.x,o.z,Math.sin(o.a)*o.v,Math.cos(o.a)*o.v,o.hl,o.hw);bak(pc.p.x,pc.p.z,pc.v.x,pc.v.z,pc.c.len/2,pc.c.w/2);if(!drv)bak(px,pz,0,0,.4,.5);for(const y of X.yaya())if(y.on)bak(y.x,y.z,0,0,.4,.35);
+   for(const o of L)if(o!==c&&o.on)bak(o.x,o.z,o.vur>0?0:Math.sin(o.a)*o.v,o.vur>0?0:Math.cos(o.a)*o.v,o.hl,o.hw);for(const o of[...W.ekDyn,...X.birak()])bak(o.x,o.z,Math.sin(o.a)*o.v,Math.cos(o.a)*o.v,o.hl,o.hw);bak(pc.p.x,pc.p.z,pc.v.x,pc.v.z,pc.c.len/2,pc.c.w/2);if(!drv)bak(px,pz,0,0,.4,.5);for(const y of X.yaya())if(y.on)bak(y.x,y.z,0,0,.4,.35);
    if(gap<1e8){const s=Math.max(0,gv),br=Math.sqrt(Math.max(0,s*s+2*4.6*(gap-2.4)));tv=Math.min(tv,br);if(gap<2)tv=0;
     if(w>12&&s<c.hz*18&&gap<34&&!(c.sT>0)){const yan=1-c.k,of=(serit(w,yan)-serit(w,c.k));const tx=c.x-cs*of,tz=c.z+sn*of;if(![...L.filter(o=>o!==c&&o.on),{x:pc.p.x,z:pc.p.z}].some(o=>{const dx=o.x-tx,dz=o.z-tz,l=dx*sn+dz*cs,y=Math.abs(dx*cs-dz*sn);return y<1.9&&l>-22&&l<30})){c.kay=serit(w,c.k)-serit(w,yan)+c.kay;c.k=yan;c.sT=4}}
     if(gap<5&&gv<.6&&c.v<1&&(c.bek+=dt)>2.5){c.bek=-5;if(sesT<0&&hyp(c.x-px,c.z-pz)<32){sesT=2;X.korna(.35)}}}else c.bek=Math.min(0,c.bek);
    c.sT-=dt;c.kay*=Math.exp(-dt*1.5);c.fren=tv<c.v-.6;c.v=Math.max(0,c.v+clamp(tv-c.v,-(gap<1e8?8.5:4)*dt,2.6*dt));c.t+=c.v*dt;
    const B=c.hl*.62,a=nk(c,Math.max(0,c.t-B)),b=nk(c,Math.min(c.len,c.t+B));c.x=(a[0]+b[0])/2;c.z=(a[1]+b[1])/2;c.a=Math.atan2(b[0]-a[0],b[1]-a[1]);if(c.ox||c.oz){const k=Math.exp(-dt*(.12+c.v*.28));c.ox*=k;c.oz*=k;c.oa*=k;if(hyp(c.ox,c.oz)<.05)c.ox=c.oz=c.oa=0;c.x+=c.ox;c.z+=c.oz;c.a+=c.oa}if(c.son&&c.len-c.t<4)c.on=false}
-  for(const c of L)if(c.on)dyn.push(c);dyn.push(...W.ekDyn);
+  for(const c of L)if(c.on)dyn.push(c);dyn.push(...W.ekDyn,...X.birak());
   // oyuncunun aracı çarptı mı
   if(pc.dokun){const c=pc.dokun;pc.dokun=null;if(c.on&&c.p){const vx=c.vur>0?c.vx:Math.sin(c.a)*c.v,vz=c.vur>0?c.vz:Math.cos(c.a)*c.v,rv=hyp(pc.dv.x-vx,pc.dv.z-vz);if(rv>1.6){const m=c.q.agir?.16:.52,d=hyp(c.x-pc.p.x,c.z-pc.p.z)||1;c.vx=vx+(pc.dv.x-vx)*m;c.vz=vz+(pc.dv.z-vz)*m;c.w=clamp(((c.x-pc.p.x)*pc.dv.z-(c.z-pc.p.z)*pc.dv.x)/d*-.06,-1.6,1.6)*(c.q.agir?.2:1);if(!(c.vur>0)&&rv>2.5)X.vurdu(rv);{const u=c.vur>0?c.vur:0;c.vur=u?Math.max(u,2.5):5+R()*3}c.v=0}}}}
  function ciz(cx,cz){org.set(Math.round(cx/200)*200,0,Math.round(cz/200)*200);const n={};let l=0;for(const c of L){if(!c.on)continue;const G=parca(c.id);const i=n[c.id]=(n[c.id]??-1)+1;const g=W.ground(c.x,c.z);O.position.set(c.x-org.x,g.y+.03,c.z-org.z);O.quaternion.setFromUnitVectors(UP,g.n).multiply(Q.setFromAxisAngle(UP,c.a));O.scale.setScalar(1);O.updateMatrix();C.set(c.renk);for(const m of G){m.setMatrixAt(i,O.matrix);if(m.tint)m.setColorAt(i,C)}if(gece>.15&&!(c.vur>0)){O.scale.set(c.q.w/1.75,c.q.agir?1.45:1.05,c.hl);O.updateMatrix();lam.setMatrixAt(l++,O.matrix)}}
