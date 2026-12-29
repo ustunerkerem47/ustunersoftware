@@ -1,7 +1,7 @@
 // Para, meslekler, yol tarifi, ev ve arsa, vergi.
 import * as T from './three.module.min.js';
 import {CARS} from './physics.js';
-export const PRICE={eski:0,hatch:18000,kombi:26000,sedan:30000,pikap:45000,dolmus:60000,cift:78000,makam:95000,arazi:160000};
+export const PRICE={eski:0,hatch:18000,kombi:26000,sedan:30000,pikap:45000,dolmus:60000,cift:78000,makam:95000,arazi:160000,konsept:480000};
 export const UPS={engine:['Motor',6000],tyre:['Lastik',3000],brake:['Fren',2500],susp:['Süspansiyon',2000]};
 export const DAY=1200; // bir oyun günü, saniye
 export const tl=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';

@@ -13,7 +13,7 @@ const ST={
  cift:{n:7,clr:.34,top:[[0,1.12],[.02,1.17],[.29,1.17],[.33,1.13],[.66,1.13],[.72,1.12],[.86,1.08],[.955,1.0],[.985,.92],[1,.78]],belt:1.13,cab:[[.295,0],[.32,.95],[.37,1],[.5,1.015],[.585,1],[.735,0]],tum:.17,pil:[.335,.475,.655],lamp:'cekik',rim:5,bed:[.025,.285]},
  makam:{n:5.6,clr:.19,top:[[0,.96],[.02,1.02],[.16,1.03],[.62,.95],[.72,.92],[.9,.82],[.975,.72],[1,.62]],belt:.95,cab:[[.1,0],[.27,.98],[.36,1.01],[.5,1.02],[.575,1],[.765,0]],tum:.2,pil:[.2,.455,.655],lamp:'genis',rim:6},
  arazi:{n:7.5,clr:.33,top:[[0,1.16],[.02,1.2],[.66,1.18],[.76,1.17],[.93,1.12],[.985,1.02],[1,.84]],belt:1.18,cab:[[0,0],[.025,.97],[.07,1],[.45,1.02],[.61,1],[.725,0]],tum:.12,pil:[.05,.245,.44,.645],lamp:'agir',rim:7}};
-const V3=T.Vector3,env=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const k=c.getContext('2d'),g=k.createLinearGradient(0,0,0,128);g.addColorStop(0,'#5f97cc');g.addColorStop(.46,'#eef3f3');g.addColorStop(.5,'#cdbb91');g.addColorStop(.56,'#8a7a58');g.addColorStop(1,'#4d4436');k.fillStyle=g;k.fillRect(0,0,256,128);k.fillStyle='#c9b484';for(let i=0;i<24;i++)k.fillRect(i*11,56-(i*37%11),9,14);const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;return t})();
+const V3=T.Vector3;export const env=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const k=c.getContext('2d'),g=k.createLinearGradient(0,0,0,128);g.addColorStop(0,'#5f97cc');g.addColorStop(.46,'#eef3f3');g.addColorStop(.5,'#cdbb91');g.addColorStop(.56,'#8a7a58');g.addColorStop(1,'#4d4436');k.fillStyle=g;k.fillRect(0,0,256,128);k.fillStyle='#c9b484';for(let i=0;i<24;i++)k.fillRect(i*11,56-(i*37%11),9,14);const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;return t})();
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]},ct=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
 function geoFrom(P,U,cols,flip){const id=[],rows=P.length/3/cols;for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=j*cols+i,b=a+1,c=a+cols,d=c+1;flip?id.push(a,c,b,b,c,d):id.push(a,b,c,b,d,c)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(id);g.computeVertexNormals();return g}
 function spec(id,NS){const c=CARS[id],s=ST[id],a=c.w/2,b=c.len/2,Q=[],fine=2400;let acc=0,px,pz;
@@ -24,6 +24,7 @@ function spec(id,NS){const c=CARS[id],s=ST[id],a=c.w/2,b=c.len/2,Q=[],fine=2400;
  const pt=(q,y,o=0)=>{const[x,z]=at(q),n=[Math.sign(x)*Math.abs(x/a)**(s.n-1)/a,Math.sign(z)*Math.abs(z/b)**(s.n-1)/b],l=Math.hypot(...n)||1;return[x*fx(y)+n[0]/l*o,y,z*fz(y,z)+n[1]/l*o]};
  const sOf=(z,side)=>{let l=0,r=fine/2;while(r-l>1){const m=l+r>>1;Q[m][1]<z?l=m:r=m}return side>0?Q[l][2]:Per-Q[l][2]};
  return{c,s,a,b,Per,at,top,bot,pt,sOf,zf,zr,fx}}
+ST.konsept=ST.makam;
 export function build(id,color,lo){const e=spec(id),{c,s,a,b,Per,at,top,bot,pt,sOf}=e,NS=lo?64:200,NY=lo?5:10,HY=1.3;
  // kabuk
  const P=[],U=[],deck=lo?[.06,1]:[.02,.07,.2,.55,1];for(let j=0;j<=NY;j++)for(let i=0;i<=NS;i++){const q=i/NS*Per,[x,z]=at(q),y0=bot(z,x),y=lerp(y0,Math.max(top(z),y0+.02),j/NY);P.push(...pt(q,y));U.push(i/NS,y/HY)}

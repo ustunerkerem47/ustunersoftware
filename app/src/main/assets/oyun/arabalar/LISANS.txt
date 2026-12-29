@@ -1,0 +1,18 @@
+Araç modelleri ve lisansları
+
+passat.json, uzak.json (Passat bölümü)
+  "Volkswagen Passat B8", シRuletăシ (dosyada: Passat by Mihai Candrea, sketchfab.com/romanian_guy_0069)
+  https://sketchfab.com/3d-models/volkswagen-passat-b8-98c3a29331834026838439c38e5a97e4
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Değişiklik: üçgen sayısı azaltıldı, malzemeler oyuna göre yeniden kuruldu, renk seçilebilir yapıldı.
+
+konsept.json, uzak.json (konsept bölümü)
+  "Car Concept", Khronos Group glTF Sample Assets; özgün model Unity Fan (CC0)
+  https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+  CC BY 4.0. Değişiklik: üçgen sayısı azaltıldı, dokular ve logolar çıkarıldı, ölçü küçültüldü.
+
+otobus.json, ambulans.json
+  "Bus" ve "Ambulance", Nate Koenig, Gazebo Model Database
+  https://github.com/osrf/gazebo_models
+  CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  Değişiklik: dokular küçültüldü, veri biçimi değiştirildi.
