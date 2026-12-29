@@ -3,6 +3,7 @@ PKG=com.ustunersoftware.mardin; mkdir -p test-cikti
 adb install -r cikti/deneme.apk || exit 1
 adb shell svc wifi disable; adb shell svc data disable
 adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell settings put global hide_error_dialogs 1; sleep 25
 adb logcat -c; adb shell am start -n $PKG/.MainActivity
 for i in $(seq 1 40); do sleep 5; adb logcat -d -s MardinOyun | grep -q MARDIN-HAZIR && break; done
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName
