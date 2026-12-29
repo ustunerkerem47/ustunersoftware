@@ -18,6 +18,7 @@ export default function Home() {
   const { t, lang } = useLang()
   const h = t.home
   const small = [
+    { id: 'mardin', name: 'Mardin Dünyası', c: h.mardin, kind: 'beta', open: '/indir/mardin' },
     { id: 'ala', name: 'ALÂ', c: h.ala, kind: 'live', open: '/ala/', privacy: '/ala/gizlilik/', ext: true },
     { id: 'netliq', name: 'Netliq', c: h.netliq, kind: 'beta', open: '/netliq/', privacy: '/gizlilik/netliq' },
     { id: 'dersliq', name: 'Dersliq', c: h.dersliq, kind: 'beta', open: '/dersliq/', privacy: '/gizlilik/dersliq' },

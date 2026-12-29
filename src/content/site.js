@@ -66,6 +66,13 @@ const tr = {
       text: 'Kalemle yazın, PDF’lerin üzerine not alın, el yazınızı metne çevirin. Ücretsiz ve reklamsız.',
       status: "Android · Google Play'de yayında",
     },
+    mardin: {
+      kind: 'Açık dünya oyunu',
+      tagline: 'Mardin sokaklarında bir hikâye.',
+      text: 'Gerçek Mardin haritasında 3B oyun. Cemo’nun yedi görevlik hikâyesini oynayın, direksiyon ve vites kullanarak araç sürün, çalışıp ev ve arsa alın. İnternetsiz çalışır. Kurarken telefonunuz bilinmeyen kaynak izni isteyebilir.',
+      status: 'Android · Deneme sürümü',
+      open: 'APK indir',
+    },
     ala: {
       kind: 'Fizik ve kimya deneyleri',
       tagline: 'Laboratuvar, cebinizde.',
@@ -480,6 +487,13 @@ const en = {
       tagline: 'As natural as pen and paper.',
       text: 'Write with a pen, take notes on PDFs and turn your handwriting into text. Free and ad-free.',
       status: 'Android · Available on Google Play',
+    },
+    mardin: {
+      kind: 'Open-world game',
+      tagline: 'A story in the streets of Mardin.',
+      text: 'A 3D game on the real map of Mardin. Play Cemo’s seven-mission story, drive with a steering wheel and gear stick, then work to buy houses and land. Works offline, in Turkish. Your phone may ask you to allow installs from unknown sources.',
+      status: 'Android · Trial version',
+      open: 'Download APK',
     },
     ala: {
       kind: 'Physics and chemistry labs',
