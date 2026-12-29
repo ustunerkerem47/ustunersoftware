@@ -278,7 +278,7 @@ export function create(X){const{sc,W,eco,$,say,person,man,me}=X,sv=()=>X.sv(),P=
   if(star===2){if(bust>3)caught('Polis');else if(away>7)clear()}}
  function wanted(n){if(n<=star&&n===1)return;stars(n);if(n===1){const w=open(...X.pos().slice(0,2),16,28,1)[0]||behind(20,45);if(w)footChase(w[0],w[1])}else{noFoot();if(!cops.length)chase('polis',2,60,130);say('Polis peşinde! Uzaklaş ve gözden kaybol',4)}}
  const clear=()=>{noFoot();free();stars(0);say('Atlattın',2)};
- function caught(w){const s=sv(),c=Math.min(600,Math.round(Math.max(0,s.money)*.15/10)*10);noFoot();free();stars(0);eco.pay(-c);const p=P('Hükümet Konağı');X.setMode('walk');const q=eco.side(...nodeAt(p.x,p.z));X.carAt(...nodeAt(p.x,p.z));X.walkAt(q[0],q[1],0);say(`${w} yakaladı. ${eco.tl(c)} ceza ödedin.`,5)}
+ function caught(w){const ek=X.elKoy();if(ek)setTimeout(()=>say('Çaldığın araca el kondu. Kendi araban geri geldi.',4),4200);const s=sv(),c=Math.min(600,Math.round(Math.max(0,s.money)*.15/10)*10);noFoot();free();stars(0);eco.pay(-c);const p=P('Hükümet Konağı');X.setMode('walk');const q=eco.side(...nodeAt(p.x,p.z));X.carAt(...nodeAt(p.x,p.z));X.walkAt(q[0],q[1],0);say(`${w} yakaladı. ${eco.tl(c)} ceza ödedin.`,5)}
  // görev kaybı bekleme dışında da fırlatılabilir, oyun döngüsünü durdurmamalı
  const tick=dt=>{try{tick0(dt)}catch(e){if(e!==STOP)console.error(e)}};
  function tick0(dt){time+=dt;pump();moveActors(dt);tirTick(dt);copTick(dt);footTick(dt);stealTick(dt);fightTick(dt);watchTick(dt);decTick(dt);replik(dt);liveTick(dt);ambient(dt);arcs();wantT-=dt;if(!on&&nextAt&&!sv().free&&sv().gorev<M.length&&!eco.busy()&&!star&&wantT<0&&at(...nextAt,10)&&(inCar()?X.car().v.length()<2:true)){nextAt=null;devam()}}
