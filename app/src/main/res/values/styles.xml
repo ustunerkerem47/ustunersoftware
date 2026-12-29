@@ -1,0 +1,9 @@
+<resources>
+    <color name="mavi">#17479E</color>
+    <style name="Oyun" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mavi</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/mavi</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+</resources>
