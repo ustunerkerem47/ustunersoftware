@@ -84,7 +84,7 @@ export class Car{
  }
  walls(fw){const n=this.c.len>4.8?[1,.33,-.33,-1]:[1,0,-1],k=this.c.len/2-this.c.w*.42;
   for(const e of n){const off=e*k+this.c.zc,ox=fw.x*off,oz=fw.z*off,h=this.world.push(this.p.x+ox,this.p.z+oz,this.c.w*.5);if(!h)continue;
-   this.p.x+=h.x*h.d;this.p.z+=h.z*h.d;const vx=this.v.x+this.w.y*oz,vz=this.v.z-this.w.y*ox,vn=vx*h.x+vz*h.z;
-   if(vn<0){const rn=oz*h.x-ox*h.z,j=-1.2*vn/(1/this.c.m+rn*rn/this.I.y);this.v.x+=h.x*j/this.c.m;this.v.z+=h.z*j/this.c.m;this.w.y=clamp(this.w.y+rn*j/this.I.y*.4,-1.6,1.6);this.v.multiplyScalar(.985);this.hit=Math.max(this.hit,-vn)}}}
+   {const d=h.sn?Math.min(h.d,.03):h.d;this.p.x+=h.x*d;this.p.z+=h.z*d}const o=h.o,ov=o?(o.vur>0?[o.vx,o.vz]:[Math.sin(o.a)*o.v,Math.cos(o.a)*o.v]):[0,0];if(o&&!this.dokun){this.dokun=o;this.dv={x:this.v.x,z:this.v.z}}const vx=this.v.x+this.w.y*oz-ov[0],vz=this.v.z-this.w.y*ox-ov[1],vn=vx*h.x+vz*h.z;
+   if(vn<0){const rn=oz*h.x-ox*h.z,j=(o?o.id==='tir'?-1.05:-.6:-1.2)*vn/(1/this.c.m+rn*rn/this.I.y);this.v.x+=h.x*j/this.c.m;this.v.z+=h.z*j/this.c.m;this.w.y=clamp(this.w.y+rn*j/this.I.y*.4,-1.6,1.6);this.v.multiplyScalar(.985);this.hit=Math.max(this.hit,-vn)}}}
 }
 for(const c of Object.values(CARS)){c.cap=Math.max(...c.tq.map(t=>t[1]))*1.7;c.zf=c.L*(1-c.front)+c.oh;c.zr=c.zf-c.len;c.zc=(c.zf+c.zr)/2}
