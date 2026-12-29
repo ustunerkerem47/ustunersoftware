@@ -7,11 +7,15 @@ for i in $(seq 1 40); do sleep 5; adb logcat -d -s MardinOyun | grep -q MARDIN-H
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName
 sleep 5; adb exec-out screencap -p > test-cikti/1-menu.png
 S=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); echo "ekran $S"
-adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml test-cikti/ >/dev/null
+adb exec-out screencap > /tmp/e.raw
 B=$(python3 - <<'P'
-import re
-s=open('test-cikti/u.xml').read();m=re.search(r'text="Başla"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s)
-if m: a=list(map(int,m.groups()));print((a[0]+a[2])//2,(a[1]+a[3])//2)
+import struct
+d=open('/tmp/e.raw','rb').read();w,h=struct.unpack('<II',d[:8]);o=len(d)-w*h*4;X=[];Y=[]
+for y in range(0,h,4):
+    for x in range(0,w//2,4):
+        r,g,b=d[o+(y*w+x)*4:o+(y*w+x)*4+3]
+        if abs(r-211)<8 and abs(g-32)<10 and abs(b-46)<10: X.append(x);Y.append(y)
+if X: X.sort();Y.sort();print(X[len(X)//2],Y[len(Y)//2])
 P
 )
 echo "basla $B"; [ -n "$B" ] && adb shell input tap $B
