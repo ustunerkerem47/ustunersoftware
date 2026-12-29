@@ -2,6 +2,7 @@
 PKG=com.ustunersoftware.mardin; mkdir -p test-cikti
 adb install -r cikti/deneme.apk || exit 1
 adb shell svc wifi disable; adb shell svc data disable
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c; adb shell am start -n $PKG/.MainActivity
 for i in $(seq 1 40); do sleep 5; adb logcat -d -s MardinOyun | grep -q MARDIN-HAZIR && break; done
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName
@@ -26,4 +27,5 @@ adb logcat -d > test-cikti/log.txt; adb logcat -d -s MardinOyun | cut -c1-220 | 
 grep -A12 "FATAL EXCEPTION" test-cikti/log.txt | head -30
 adb shell pidof $PKG || { echo COKTU; exit 1; }
 adb logcat -d -s MardinOyun | grep -q MARDIN-HAZIR || { echo "OYUN HAZIR OLMADI"; exit 1; }
+adb logcat -d -s MardinOyun | grep -q MARDIN-BASLADI || { echo 'BASLA DOKUNUSU YOK'; exit 1; }
 echo TEST-GECTI

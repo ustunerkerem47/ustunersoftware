@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
+import android.webkit.ValueCallback;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -26,7 +27,9 @@ import java.util.Collections;
 /** Oyunu paketin içinden, internetsiz açar. */
 public class MainActivity extends Activity {
     private static final String ALAN = "mardin.oyun";
+    private static final int DOSYA = 47;
     private WebView web;
+    private ValueCallback<Uri[]> secim;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -58,6 +61,23 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setSupportZoom(false);
         web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (secim != null) secim.onReceiveValue(null);
+                secim = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("audio/*");
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try {
+                    startActivityForResult(Intent.createChooser(i, "Şarkı seç"), DOSYA);
+                } catch (Exception e) {
+                    secim = null;
+                    return false;
+                }
+                return true;
+            }
+
             @Override
             public boolean onConsoleMessage(ConsoleMessage m) {
                 Log.i("MardinOyun", m.messageLevel() + " " + m.message() + " (" + m.sourceId() + ":" + m.lineNumber() + ")");
@@ -159,6 +179,27 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int istek, int sonuc, Intent veri) {
+        if (istek != DOSYA) {
+            super.onActivityResult(istek, sonuc, veri);
+            return;
+        }
+        if (secim == null) return;
+        Uri[] u = null;
+        if (sonuc == RESULT_OK && veri != null) {
+            if (veri.getClipData() != null) {
+                int n = veri.getClipData().getItemCount();
+                u = new Uri[n];
+                for (int k = 0; k < n; k++) u[k] = veri.getClipData().getItemAt(k).getUri();
+            } else if (veri.getData() != null) {
+                u = new Uri[]{veri.getData()};
+            }
+        }
+        secim.onReceiveValue(u);
+        secim = null;
+    }
+
+    @Override
     protected void onPause() {
         web.evaluateJavascript("window.duraklat&&duraklat()", null);
         web.onPause();
@@ -169,6 +210,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        web.evaluateJavascript("window.devamEt&&devamEt()", null);
     }
 
     @Override
