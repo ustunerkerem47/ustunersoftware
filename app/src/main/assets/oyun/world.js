@@ -2,6 +2,7 @@
 import * as T from './three.module.min.js';
 import * as K from './konak.js';
 import * as SE from './sehir.js';
+import {DUKKAN} from './dukkan.js';
 import * as Y from './yol.js';
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 export let D,H,CX,CZ,places=[],spots=[],houses=[],plots=[],farCanvas;let nx,nz,G,zemin,roads=[],surf,SW,SH,eski;const SC=2.5;
@@ -48,7 +49,7 @@ export async function load(tick){
   for(let i=0;i<p.length-2;i+=2){const ex=p[i+2]-p[i],ez=p[i+3]-p[i+1],L=Math.hypot(ex,ez);if(L<.01)continue;for(let t=0;t<L;t+=1.2){const x=p[i]+ex*t/L,z=p[i+1]+ez*t/L,R=Math.ceil((w/2+.4)/SC);
     for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++){const X=((x+CX)/SC|0)+a,Z=((z+CZ)/SC|0)+b;if(X>=0&&Z>=0&&X<SW&&Z<SH&&((X+.5)*SC-CX-x)**2+((Z+.5)*SC-CZ-z)**2<(w/2+.9)**2)surf[Z*SW+X]=st?2:1}
     acc+=1.2;if(acc>=3.6){acc=0;const q={x,z,tx:ex/L,tz:ez/L,w,k,st,n:Math.min(i+t,p.length-2-i)},K=ck(Math.floor(x/RC)+2048,Math.floor(z/RC)+2048);let l=rg.get(K);if(!l)rg.set(K,l=[]);l.push(q);spots.push(q)}}}}
- places=D.yer.map(([n,t,x,z])=>({n,t,x,z})).concat(K.SITES.map(s=>({n:s.n,t:'yer',x:s.x+Math.sin(s.a)*(s.d+5)*(s.yon||1),z:s.z+Math.cos(s.a)*(s.d+5)*(s.yon||1),konak:s.id}))).concat(K.GIRIS.map(s=>({n:s.n,t:'yer',x:s.x+Math.sin(s.a)*(s.d+2),z:s.z+Math.cos(s.a)*(s.d+2)})));D.uz=1;tick(90)}
+ places=D.yer.map(([n,t,x,z])=>({n,t,x,z})).concat(K.SITES.map(s=>({n:s.n,t:'yer',x:s.x+Math.sin(s.a)*(s.d+5)*(s.yon||1),z:s.z+Math.cos(s.a)*(s.d+5)*(s.yon||1),konak:s.id}))).concat(K.GIRIS.map(s=>({n:s.n,t:'yer',x:s.x+Math.sin(s.a)*(s.d+2),z:s.z+Math.cos(s.a)*(s.d+2)})));D.uz=1;places.push(...DUKKAN.map(d=>({n:d.ad,t:'dukkan',x:d.x+Math.sin(d.a)*1.6,z:d.z+Math.cos(d.a)*1.6})));tick(90)}
 // zemin boyama: s piksel/metre, (ox,oz) sol üst köşe
 let noiseP,cobP;function paint(k,ox,oz,w,h,s,fine){const sx=zemin.width/D.W,sy=zemin.height/D.H;k.setTransform(1,0,0,1,0,0);k.imageSmoothingEnabled=true;k.fillStyle='#c5b280';k.fillRect(0,0,w*s,h*s);k.drawImage(zemin,(ox+CX)*sx,(oz+CZ)*sy,w*sx,h*sy,0,0,w*s,h*s);
  if(!noiseP){const c=tex(256,256,(q,W,H)=>{for(let i=0;i<5200;i++){q.fillStyle=`rgba(${rnd()<.55?'70,58,30':'255,250,230'},${.03+rnd()*.06})`;const r=1+rnd()*2.6;q.fillRect(rnd()*W,rnd()*H,r,r)}}).image,b=tex(96,96,(q,W,H)=>{q.fillStyle='#93826a';q.fillRect(0,0,W,H);for(let j=0;j<12;j++)for(let i=-1;i<8;i++){const v=rnd()*30;q.fillStyle=`rgb(${168+v},${152+v},${122+v})`;q.fillRect(i*13.7+(j%2)*6.8+.6,j*8+.6,12.4,6.8)}}).image;noiseP=k.createPattern(c,'repeat');cobP=k.createPattern(b,'repeat')}

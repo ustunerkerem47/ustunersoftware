@@ -1,4 +1,6 @@
 // Para, meslekler, yol tarifi, ev ve arsa, vergi.
+import {SILAH} from './silah.js';
+import {kiy,VAR} from './kiyafet.js';
 import * as T from './three.module.min.js';
 import {CARS} from './physics.js';
 export const PRICE={eski:0,hatch:18000,kombi:26000,sedan:30000,pikap:45000,dolmus:60000,cift:78000,makam:95000,arazi:160000,konsept:480000};
@@ -10,7 +12,9 @@ const RENT=.07,taxRate=n=>.01+.0024*Math.max(0,n-1);
 export function norm(s){ // eski veya bozuk kayıtları tamamla
  s.money=num(s.money??2000);s.day=Math.max(1,num(s.day,1));s.clock=clamp(num(s.clock),0,DAY);s.cars=Array.isArray(s.cars)?s.cars.filter(c=>CARS[c]):[];if(!s.cars.includes('eski'))s.cars.unshift('eski');
  s.up=s.up&&typeof s.up==='object'?s.up:{};for(const c in CARS){const u=s.up[c]||{};s.up[c]={};for(const k in UPS)s.up[c][k]=clamp(num(u[k])|0,0,3)}
- const own={h:{},a:{}};for(const k of['h','a'])for(const i in s.own?.[k]||{}){const o=s.own[k][i];own[k][+i|0]={p:num(o.p),use:['kira','ev'].includes(o.use)?o.use:'bos'}}s.own=own;s.jobs=num(s.jobs);s.med=s.med&&typeof s.med==='object'?s.med:{};s.free=!!s.free;s.gez=s.gez&&typeof s.gez==='object'?s.gez:{};s.far=clamp(num(s.far)|0,0,2);s.uyku=num(s.uyku);s.plan=s.plan&&typeof s.plan==='object'?{y:num(s.plan.y),e:num(s.plan.e)}:{y:0,e:0};s.gorev=clamp(num(s.gorev)|0,0,99);s.kont=s.kont&&typeof s.kont==='object'?{m:num(s.kont.m)|0,p:num(s.kont.p)|0}:null;s.dir=num(s.dir,1);if(!s.free&&!s.cars.includes(s.car))s.car='eski';s.last=String(s.last||'').slice(0,200);return s}
+ const own={h:{},a:{}};for(const k of['h','a'])for(const i in s.own?.[k]||{}){const o=s.own[k][i];own[k][+i|0]={p:num(o.p),use:['kira','ev'].includes(o.use)?o.use:'bos'}}s.own=own;s.jobs=num(s.jobs);s.med=s.med&&typeof s.med==='object'?s.med:{};s.free=!!s.free;s.gez=s.gez&&typeof s.gez==='object'?s.gez:{};s.far=clamp(num(s.far)|0,0,2);s.uyku=num(s.uyku);s.plan=s.plan&&typeof s.plan==='object'?{y:num(s.plan.y),e:num(s.plan.e)}:{y:0,e:0};s.gorev=clamp(num(s.gorev)|0,0,99);s.kont=s.kont&&typeof s.kont==='object'?{m:num(s.kont.m)|0,p:num(s.kont.p)|0}:null;s.dir=num(s.dir,1);if(!s.free&&!s.cars.includes(s.car))s.car='eski';s.last=String(s.last||'').slice(0,200);
+ const q=s.silah&&typeof s.silah==='object'?s.silah:{},ss={};for(const k in SILAH)if(q.s?.[k])ss[k]={m:clamp(num(q.s[k].m)|0,0,SILAH[k].sarj),c:clamp(num(q.s[k].c)|0,0,9999)};s.silah={sec:ss[q.sec]?q.sec:Object.keys(ss)[0]||null,s:ss,zirh:clamp(num(q.zirh)|0,0,100),rek:Math.max(0,num(q.rek)|0)};
+ s.dolap=Array.isArray(s.dolap)?s.dolap.filter(i=>kiy(i)):[];const ky={};for(const k in VAR){const i=s.kiy?.[k];ky[k]=kiy(i)?.t===k&&(s.dolap.includes(i)||!kiy(i).f)?i:VAR[k]}s.kiy=ky;s.hat=Array.isArray(s.hat)?[...new Set(s.hat.map(String))].slice(0,30):[];return s}
 export function create(X){const{sc,W,$,say,save,coarse,person}=X,sv=()=>X.sv(),P=n=>W.places.find(p=>p.n===n);
  // yol ağı
  const gx=[],gz=[],ad=[],gk=new Map,cell=(x,z)=>Math.floor(x/40)*100000+Math.floor(z/40),byc=new Map,road=[],SP=[9.5,13,17];
