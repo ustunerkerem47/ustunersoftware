@@ -2,14 +2,20 @@
 import * as T from './three.module.min.js';
 // x, z merkez; a: ön cephenin baktığı yön; w, d yarı ölçüler
 export const SITES=[
- {id:'delliki',n:'Dellîki Konağı',x:731,z:42,a:.35,w:23,d:18,yol:[722,17],yon:-1},
+ {id:'delliki',n:'Dellîki Konağı',x:304,z:316,a:0,w:23,d:18,yol:[300,288],yon:-1,yik:true},
  {id:'sahtana',n:'Şahtana Konağı',x:1200,z:327,a:-1.97,w:13,d:11,yol:[1186,318],tip:1},
  {id:'sahkulu',n:'Şahkulubey Konağı',x:348,z:258,a:.1,w:13,d:11,yol:[353,276],tip:2},
  {id:'abdulkadir',n:'Abdülkadir Paşa Konağı',x:880,z:256,a:-2.86,w:13,d:11,yol:[868,210],tip:3},
  {id:'firdevs',n:'Firdevs Köşkü',x:1764,z:242,a:2.88,w:14,d:12,yol:[1770,219],tip:4}];
+// şehir girişi: Diyarbakırkapı (1. Cadde'nin başı) ve antik kent yazısı
+export const GIRIS=[
+ {id:'kapi',n:'Diyarbakırkapı',x:-243.6,z:271.95,a:-1.69,w:10.5,d:3},
+ {id:'yazi',n:'Mardin Antik Kent',x:-271,z:246,a:-.87,w:9,d:2}];
 const hyp=Math.hypot,sm=t=>t*t*(3-2*t),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-export const icinde=(x,z,p=0)=>SITES.some(s=>{const dx=x-s.x,dz=z-s.z,c=Math.cos(s.a),n=Math.sin(s.a);return Math.abs(dx*c-dz*n)<s.w+p&&Math.abs(dx*n+dz*c)<s.d+p});
+export const icinde=(x,z,p=0)=>[...SITES,...GIRIS].some(s=>{const dx=x-s.x,dz=z-s.z,c=Math.cos(s.a),n=Math.sin(s.a);return Math.abs(dx*c-dz*n)<s.w+p&&Math.abs(dx*n+dz*c)<s.d+p});
 // araziyi konak için düzler
+// konağın oturduğu alana giren eski evler: numaraları durur, kendileri çizilmez
+export const yikik=p=>SITES.some(s=>{if(!s.yik||hyp(p[0]-s.x,p[1]-s.z)>90)return false;const c=Math.cos(s.a),n=Math.sin(s.a);for(let i=0;i<p.length;i+=2){const j=(i+2)%p.length,m=Math.max(1,Math.ceil(hyp(p[j]-p[i],p[j+1]-p[i+1])));for(let t=0;t<m;t++){const x=p[i]+(p[j]-p[i])*t/m-s.x,z=p[i+1]+(p[j+1]-p[i+1])*t/m-s.z;if(Math.abs(x*c-z*n)<s.w+1.2&&Math.abs(x*n+z*c)<s.d+1.2)return true}}return false});
 export function duzle(H,nx,nz,G,CX,CZ){const h=(x,z)=>{const i=cl(Math.round((x+CX)/G),0,nx-1),j=cl(Math.round((z+CZ)/G),0,nz-1);return H[j*nx+i]};for(const s of SITES){const e=s.yon||1,f=[s.x+Math.sin(s.a)*s.d*e,s.z+Math.cos(s.a)*s.d*e];s.y=(h(s.x,s.z)+h(...f)*2+h(...s.yol))/4;const R=s.w+s.d+14,c=Math.cos(s.a),n=Math.sin(s.a);for(let j=Math.floor((s.z-R+CZ)/G);j<=(s.z+R+CZ)/G;j++)for(let i=Math.floor((s.x-R+CX)/G);i<=(s.x+R+CX)/G;i++){const x=i*G-CX-s.x,z=j*G-CZ-s.z,u=Math.max(0,Math.abs(x*c-z*n)-s.w-3.5),v=Math.max(0,Math.abs(x*n+z*c)-s.d-3.5),d=hyp(u,v);if(d>=9)continue;const k=j*nx+i;H[k]+=(s.y-H[k])*sm(1-d/9)}}}
 const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const k=c.getContext('2d',{willReadFrequently:true});f(k,w,h);return c},tx=(c,srgb=true)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
 const normalOf=(c,g)=>{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;return cv(w,h,k=>{const o=k.createImageData(w,h),q=(x,y)=>d[(((y+h)%h)*w+(x+w)%w)*4];for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=(q(x-1,y)-q(x+1,y))/255*g,Y=(q(x,y+1)-q(x,y-1))/255*g,l=hyp(X,Y,1),i=(y*w+x)*4;o.data[i]=(X/l*.5+.5)*255;o.data[i+1]=(Y/l*.5+.5)*255;o.data[i+2]=(1/l*.5+.5)*255;o.data[i+3]=255}k.putImageData(o,0,0)})};
@@ -28,7 +34,7 @@ let M;function mats(hafif){if(M)return M;let sd=7;const r=()=>(sd=(sd*16807)%214
  const L=(o,n,g)=>new T.MeshLambertMaterial({...o,...(n&&!hafif?{normalMap:tx(normalOf(n,g),false)}:{})});
  return M={tas:L({map:tx(col)},hgt,1.6),oyma:L({map:tx(oc)},oh,2.2),ahsap:L({map:tx(ah)}),hali:L({map:tx(ha)}),zemin:L({map:tx(dc)}),acik:new T.MeshLambertMaterial({color:'#f0dfb2'}),cam:new T.MeshPhongMaterial({color:'#22323c',specular:'#9fb6c2',shininess:90}),isik:new T.MeshBasicMaterial({color:'#ffcf78'}),demir:new T.MeshLambertMaterial({color:'#24211e'}),altin:new T.MeshPhongMaterial({color:'#c4943a',specular:'#ffe6a0',shininess:70}),su:new T.MeshPhongMaterial({color:'#2f8ea6',specular:'#dff6ff',shininess:120,transparent:true,opacity:.86}),yaprak:new T.MeshLambertMaterial({color:'#64853c'}),kubbe:new T.MeshLambertMaterial({color:'#dcc48c'}),kirmizi:new T.MeshLambertMaterial({color:'#8d1f2a'}),pembe:new T.MeshLambertMaterial({color:'#d2447a',flatShading:true})}}
 export function kur(sc,X){const hafif=X.hafif,mt=mats(hafif),G=[];
- for(const s of SITES){const y=X.height(s.x,s.z),B=new Map,g=new T.Group,uzak=new T.Group,_m=new T.Matrix4,_e=new T.Euler;g.position.set(s.x,y,s.z);g.rotation.y=s.a;uzak.position.copy(g.position);uzak.rotation.y=s.a;sc.add(g,uzak);
+ for(const s of [...SITES,...GIRIS]){const y=X.height(s.x,s.z),B=new Map,g=new T.Group,uzak=new T.Group,_m=new T.Matrix4,_e=new T.Euler;g.position.set(s.x,y,s.z);g.rotation.y=s.a;uzak.position.copy(g.position);uzak.rotation.y=s.a;sc.add(g,uzak);
   const O=new T.Vector3(1,1,1),cs=hafif?6:12;
   // parça ekle: yerel konuma taşı, taş dokusunu yüzeye göre döşe
   const add=(m,geo,x=0,Y=0,z=0,ry=0,rx=0,rz=0)=>{if(geo.index)geo=geo.toNonIndexed();geo.applyMatrix4(_m.compose(new T.Vector3(x,Y,z),new T.Quaternion().setFromEuler(_e.set(rx,ry,rz,'YXZ')),O));const p=geo.attributes.position,n=geo.attributes.normal;if(['tas','zemin','oyma','ahsap'].includes(m)&&!geo.kendi){const k=m==='tas'?2.4:m==='zemin'?2.4:m==='ahsap'?1.6:1.2,u=[];for(let i=0;i<p.count;i++){const a=Math.abs(n.getX(i)),b=Math.abs(n.getY(i)),c=Math.abs(n.getZ(i));b>.7?u.push(p.getX(i)/k,p.getZ(i)/k):a>c?u.push(p.getZ(i)/k,p.getY(i)/k):u.push(p.getX(i)/k,p.getY(i)/k)}geo.setAttribute('uv',new T.Float32BufferAttribute(u,2))}let l=B.get(m);if(!l)B.set(m,l=[]);l.push(geo)};
@@ -59,8 +65,15 @@ export function kur(sc,X){const hafif=X.hafif,mt=mats(hafif),G=[];
   const levha=(t,w,h,x,Y,z,ry=0)=>{const c=cv(1024,Math.round(1024*h/w),(k,W,H)=>{k.fillStyle='#3a2412';k.fillRect(0,0,W,H);k.strokeStyle='#d9ae55';k.lineWidth=10;k.strokeRect(14,14,W-28,H-28);k.lineWidth=3;k.strokeRect(30,30,W-60,H-60);k.fillStyle='#f0c868';k.font=`700 ${H*.46|0}px Georgia, serif`;k.textAlign='center';k.textBaseline='middle';k.fillText(t,W/2,H*.53,W-110)});const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:tx(c),emissive:'#ffffff',emissiveMap:tx(c),emissiveIntensity:.25}));m.position.set(x,Y,z);m.rotation.y=ry;g.add(m)};
   const {w:W,d:Z}=s,pen=(a,b,n,y0,w=1.05,h=2)=>Array.from({length:n},(_,i)=>[a+(b-a)*(i+.5)/n,y0,w,h]);
   // zemin ve istinat
-  box('zemin',W*2+1.6,.3,Z*2+1.6,0,-.13,0);box('tas',W*2+1.4,9,Z*2+1.4,0,-4.7,0);
-  if(s.id==='delliki'){
+  const giris=GIRIS.includes(s);if(!giris){box('zemin',W*2+1.6,.3,Z*2+1.6,0,-.13,0);box('tas',W*2+1.4,9,Z*2+1.4,0,-4.7,0)}
+  if(s.id==='kapi'){
+   duvar(-8.6,2,8.6,2,0,10.6,4,[[8.6,0,11.4,8.3,'gec']],{sac:1,mazgal:1});for(const e of[1,-1]){const r=e>0?0:Math.PI;add('oyma',cerceve(0,0,12.4,8.8,.5,.2),0,0,e*2,r);bant(17.2,.5,.2,0,9.35,e*2.06,r);levha('DİYARBAKIRKAPI',7.4,.95,0,10.1,e*2.2,r)}
+   for(const q of[-1,1]){box('tas',3.2,5,4.2,q*7.2,-2.45,0);add('tas',new T.CylinderGeometry(2,2.3,15.5,hafif?12:24),q*8.5,4.75,0);add('oyma',new T.CylinderGeometry(2.25,2.05,.5,hafif?12:24),q*8.5,12.3,0);add('acik',new T.CylinderGeometry(2.45,2.25,.2,hafif?12:24),q*8.5,12.6,0);kubbe(q*8.5,12.7,0,1.8);col(q*8.5,0,3.8,3.8);for(const e of[1,-1]){fener(q*6.1,3.6,e*2.35);box('hali',.85,3.2,.05,q*6.25,6.6,e*2.28)}}
+  }else if(s.id==='yazi'){
+   box('tas',16.4,5,1.5,0,-.9,0);box('acik',16.8,.18,1.9,0,1.68,0);col(0,0,16.4,1.5);for(const q of[-1,1]){add('tas',new T.CylinderGeometry(.95,1.05,8,hafif?10:20),q*8.4,.6,0);add('acik',new T.CylinderGeometry(1.15,1,.2,hafif?10:20),q*8.4,4.7,0);kubbe(q*8.4,4.75,0,.8);col(q*8.4,0,1.9,1.9);saksi(q*6.9,1.5,true)}
+   {const c=cv(1024,128,(k,W,H)=>{k.fillStyle='#6b3f22';k.fillRect(0,0,W,H);k.strokeStyle='#fff';k.lineWidth=6;k.strokeRect(8,8,W-16,H-16);k.fillStyle='#fff';k.font='800 92px Arial, sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText('ANTİK KENT',W/2,H*.54)}),m=new T.Mesh(new T.PlaneGeometry(10.4,1.3),new T.MeshLambertMaterial({map:tx(c),emissive:'#ffffff',emissiveMap:tx(c),emissiveIntensity:.2}));m.position.set(0,.92,.78);g.add(m)}
+   const c=cv(1024,256,(k,W,H)=>{k.clearRect(0,0,W,H);k.fillStyle='#fff';k.font='900 232px Arial, sans-serif';k.textAlign='center';k.textBaseline='alphabetic';k.fillText('MARDİN',W/2,H-10,W-20)}),t=tx(c),on=new T.MeshLambertMaterial({map:t,alphaTest:.5,color:'#c8202e',emissive:'#c8202e',emissiveIntensity:.25,side:T.DoubleSide}),yan=new T.MeshLambertMaterial({map:t,alphaTest:.5,color:'#6d1219',side:T.DoubleSide}),q=new T.PlaneGeometry(13.6,3.4),n=hafif?6:12;for(let i=0;i<=n;i++){const m=new T.Mesh(q,i===n?on:yan);m.position.set(0,1.77+1.56,-.2+i*.44/n);g.add(m)}
+  }else if(s.id==='delliki'){
    const h1=5,h2=4.8,H=h1+h2;
    // ana kanat: iki kat, ortada büyük eyvan
    duvar(-22,-9,-5,-9,0,h1,.7,[[2.6,.9,1.1,2.2],[5.6,0,1.6,3.1,'kapi'],[8.6,.9,1.1,2.2],[11.6,.9,1.1,2.2],[14.6,0,1.6,3.1,'kapi']],{isik:1});duvar(5,-9,22,-9,0,h1,.7,[[2.4,0,1.6,3.1,'kapi'],[5.4,.9,1.1,2.2],[8.4,.9,1.1,2.2],[11.4,0,1.6,3.1,'kapi'],[14.4,.9,1.1,2.2]],{isik:1});
@@ -99,6 +112,6 @@ export function kur(sc,X){const hafif=X.hafif,mt=mats(hafif),G=[];
    havuz(0,4,t===4?2.3:1.7);divan(-k*.62,1.8,0,3);divan(k*.62,1.8,0,3);agac(-k*.62,6.4);agac(k*.62,6.4);for(const[a,b]of[[-3.4,1],[3.4,1],[-3.2,7.6],[3.2,7.6]])saksi(a,b,t%2);box('hali',1.8,.03,4.6,0,.08,-.4)}
   for(const[m,l]of B){let n=0;for(const q of l)n+=q.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2);let o=0;for(const q of l){P.set(q.attributes.position.array,o*3);N.set(q.attributes.normal.array,o*3);if(q.attributes.uv)U.set(q.attributes.uv.array,o*2);o+=q.attributes.position.count;q.dispose()}const e=new T.BufferGeometry;e.setAttribute('position',new T.BufferAttribute(P,3));e.setAttribute('normal',new T.BufferAttribute(N,3));e.setAttribute('uv',new T.BufferAttribute(U,2));g.add(new T.Mesh(e,mt[m]))}
   // uzaktan sade görünüş
-  const big=s.id==='delliki',u=(w,h,d,x,z)=>{const e=new T.Mesh(new T.BoxGeometry(w,h+9,d),mt.acik2??=new T.MeshLambertMaterial({color:'#dcc48e'}));e.position.set(x,(h-9)/2,z);uzak.add(e)};if(big){u(44,9.8,9,0,-13.5);u(7,4.6,17,-18.5,0);u(7,4.6,17,18.5,0);u(44,4.2,1,0,17.6);u(8.4,11.6,3,0,-17.4);u(8,14,6,0,-12.6)}else{u(W*2-2,8.8,Z-4,0,-(Z+2)/2);u(W*2-2,3.4,.6,0,Z-.8)}
+  const big=s.id==='delliki',u=(w,h,d,x,z)=>{const e=new T.Mesh(new T.BoxGeometry(w,h+9,d),mt.acik2??=new T.MeshLambertMaterial({color:'#dcc48e'}));e.position.set(x,(h-9)/2,z);uzak.add(e)};if(big){u(44,9.8,9,0,-13.5);u(7,4.6,17,-18.5,0);u(7,4.6,17,18.5,0);u(44,4.2,1,0,17.6);u(8.4,11.6,3,0,-17.4);u(8,14,6,0,-12.6)}else if(s.id==='kapi'){for(const q of[-1,1])u(5,12,4,q*8.2,0);const e=new T.Mesh(new T.BoxGeometry(12,2.8,4),mt.acik2);e.position.set(0,9.4,0);uzak.add(e)}else if(s.id==='yazi')u(17,1.7,1.5,0,0);else{u(W*2-2,8.8,Z-4,0,-(Z+2)/2);u(W*2-2,3.4,.6,0,Z-.8)}
   G.push({s,g,uzak})}
  return(x,z)=>{for(const q of G){const d=hyp(q.s.x-x,q.s.z-z),y=d<(hafif?160:300);q.g.visible=y;q.uzak.visible=!y}}}
