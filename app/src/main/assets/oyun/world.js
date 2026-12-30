@@ -23,7 +23,7 @@ const post=(x,z,r)=>solid({r,x,z,x0:x-r,x1:x+r,z0:z-r,z1:z+r});
 // hareketli araçlar: x,z merkez, a yön, hw yarım en, hl yarım boy
 export const dyn=[],ekDyn=[];
 export function push(x,z,rad,sabit){const l=grid.get(ck(Math.floor(x/CELL)+2048,Math.floor(z/CELL)+2048));let best=null;const lim=60;
- if((Math.abs(x)>CX-lim||Math.abs(z)>CZ-lim)&&!icZ(x,z)){const q=Y.sinir(x,z);if(q)return q;if(q===undefined)return Math.abs(x)-CX>Math.abs(z)-CZ?{x:-Math.sign(x),z:0,d:Math.min(.5,Math.abs(x)-CX+lim),sn:1}:{x:0,z:-Math.sign(z),d:Math.min(.5,Math.abs(z)-CZ+lim),sn:1}}
+ if((Math.abs(x)>CX-lim||Math.abs(z)>CZ-lim)&&!icZ(x,z)){const q=Y.sinir(x,z);if(q)return q;let yl=null;if(q===undefined&&Math.abs(x)<CX+7&&Math.abs(z)<CZ+7){yl=nearRoad(x,z);if(yl&&yl.d>yl.w/2+2)yl=null}if(q===undefined&&!yl)return Math.abs(x)-CX>Math.abs(z)-CZ?{x:-Math.sign(x),z:0,d:Math.min(.5,Math.abs(x)-CX+lim),sn:1}:{x:0,z:-Math.sign(z),d:Math.min(.5,Math.abs(z)-CZ+lim),sn:1}}
  if(!sabit)for(const o of dyn){const dx=x-o.x,dz=z-o.z;if(dx*dx+dz*dz>150)continue;const c=Math.cos(o.a),n=Math.sin(o.a),l=dx*n+dz*c,w=dx*c-dz*n,ex=o.hw+rad-Math.abs(w),ez=o.hl+rad-Math.abs(l);if(ex<=0||ez<=0)continue;const e=Math.min(ex,ez);if(best&&best.d>=e)continue;best=ex<ez?{x:c*Math.sign(w||1),z:-n*Math.sign(w||1),d:ex,o}:{x:n*Math.sign(l||1),z:c*Math.sign(l||1),d:ez,o}}
  if(!l)return best;for(const o of l){if(x<o.x0-rad||x>o.x1+rad||z<o.z0-rad||z>o.z1+rad)continue;
   if(o.r){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.01,e=rad+o.r-d;if(e>0&&(!best||e>best.d))best={x:dx/d,z:dz/d,d:e};continue}
@@ -208,7 +208,7 @@ export function update(cx,cz){detUpdate(cx,cz);Y.guncelle(cx,cz);konakT?.(cx,cz)
 export const yakinKonak=(x,z,p)=>K.icinde(x,z,p);
 // Dellîki Konağı'nın önünde duran konvoy
 export const konvoy=PT=>{const s=K.SITES[0],c=Math.cos(s.a),n=Math.sin(s.a);return[['arazi',-12,'#f4f4f0'],['cift',-19,'#f1f1ed'],['makam',12,'#111418'],['cift',19,'#d9d9d4']].map(([id,x,renk])=>{const z=-s.d-3.4;return{x:s.x+x*c+z*n,z:s.z-x*n+z*c,a:s.a+Math.PI/2,t:PT.findIndex(q=>q[0]===id),c:.5,renk}})};
-export function parking(types){const out=[];seed=77;for(const s of spots){if(s.k===2||rnd()>.05||s.n<4)continue;const sd=rnd()<.5?1:-1,o=s.w/2+.15,x=s.x+s.tz*sd*o,z=s.z-s.tx*sd*o,a=Math.atan2(s.tx,s.tz)+(sd>0?0:Math.PI);if(out.some(p=>(p.x-x)**2+(p.z-z)**2<60)||push(x,z,1.4)||push(x+s.tx*1.6,z+s.tz*1.6,1.2)||push(x-s.tx*1.6,z-s.tz*1.6,1.2))continue;let t=0,r=rnd();while(r>types[t][1]&&t<types.length-1){r-=types[t][1];t++}out.push({x,z,a,t,c:rnd()})}
+export function parking(types){const out=[],kn=(x,z)=>(Math.abs(x)>CX-60||Math.abs(z)>CZ-60)&&!icZ(x,z)&&Y.sinir(x,z)===undefined;seed=77;for(const s of spots){if(s.k===2||rnd()>.05||s.n<4)continue;const sd=rnd()<.5?1:-1,o=s.w/2+.15,x=s.x+s.tz*sd*o,z=s.z-s.tx*sd*o,a=Math.atan2(s.tx,s.tz)+(sd>0?0:Math.PI);if(out.some(p=>(p.x-x)**2+(p.z-z)**2<60)||kn(x,z)||kn(x+s.tx*1.6,z+s.tz*1.6)||kn(x-s.tx*1.6,z-s.tz*1.6)||push(x,z,1.4)||push(x+s.tx*1.6,z+s.tz*1.6,1.2)||push(x-s.tx*1.6,z-s.tz*1.6,1.2))continue;let t=0,r=rnd();while(r>types[t][1]&&t<types.length-1){r-=types[t][1];t++}out.push({x,z,a,t,c:rnd()})}
  return out}
 export const solidRect=(x,z,w,d,a)=>poly(rect(x,z,w,d,a));
 export const parkSil=p=>{if(p.kati)p.kati.x0=1e12,p.kati.x1=-1e12};

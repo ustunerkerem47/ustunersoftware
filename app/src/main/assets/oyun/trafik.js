@@ -1,12 +1,11 @@
 // Hareketli trafik. Araçlar yol ağını izler, öndekine, oyuncuya ve yayalara göre yavaşlar, çarpılınca savrulup durur.
 import * as T from './three.module.min.js';
 import {CARS} from './physics.js';
+import {trafikTir} from './agir.js';
 const hyp=Math.hypot,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=Math.random;
 const TUR=[['sedan',.2],['hatch',.18],['kombi',.16],['cift',.1],['makam',.08],['eski',.1],['dolmus',.06],['pikap',.05],['tir',.06],['otobus',.045],['ambulans',.02],['konsept',.012]],RENK=['#9aa1a6','#f1f1ed','#2a2e33','#2a4a78','#a3262d','#c9b78c'];
 const TIR={len:12.4,w:2.5,zc:0,h:3.8,agir:1};
-export function tirParca(){const P=[],N=[],C=[],q=new T.Color,b=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal;q.set(c);for(let i=0;i<p.count;i++){P.push(p.getX(i)+x,p.getY(i)+y,p.getZ(i)+z);N.push(n.getX(i),n.getY(i),n.getZ(i));C.push(q.r,q.g,q.b)}},t=(x,z)=>{const g=new T.CylinderGeometry(.5,.5,.34,16).rotateZ(Math.PI/2).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i)+x,p.getY(i)+.5,p.getZ(i)+z);N.push(n.getX(i),n.getY(i),n.getZ(i));C.push(.012,.013,.015)}};
- b(2.44,2.3,2.1,0,1.9,5.05,'#d9dcde');b(2.3,.8,1.6,0,3.3,4.7,'#d9dcde');b(2.2,.85,.06,0,2.45,6.12,'#1b252c');for(const e of[-1,1]){b(.05,.7,.9,e*1.23,2.4,5.35,'#1b252c');b(.42,.2,.05,e*.86,1.05,6.13,'#f6f4e4');b(.3,.16,.05,e*.95,1.05,-6.2,'#8f1118');b(.24,.5,.2,e*1.38,2.6,5.95,'#20262b')}b(2.3,.5,.12,0,.78,6.14,'#30363b');b(1.5,.7,.06,0,1.5,6.12,'#30363b');b(2.5,2.75,9.7,0,2.45,-1.3,'#ffffff');b(1.1,.3,11,0,.9,-.4,'#2a2e32');b(2.52,.12,9.72,0,1.12,-1.3,'#8d9396');for(const e of[-1.04,1.04])for(const z of[4.9,2.4,-3.2,-4.4])t(e,z);
- const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));return g}
+export const tirParca=trafikTir;
 export const tirMat=()=>new T.MeshLambertMaterial({vertexColors:true});
 export function create(X){const{W,sc,eco:E,n:MAX}=X,L=[],dyn=W.dyn;let gece=0,on=true,yT=0,sesT=0;
  // çizim: her tür tek seferde çizilir. Matrisler yakındaki bir merkeze göre yazılır, uzakta titremesin
@@ -36,7 +35,7 @@ export function create(X){const{W,sc,eco:E,n:MAX}=X,L=[],dyn=W.dyn;let gece=0,on
    {const a=nk(c,Math.min(c.len,c.t+7+c.v*.8)),d=Math.abs(wrap(Math.atan2(a[3],a[4])-c.a));if(d>.12)tv=Math.min(tv,Math.max(3.4,tv*(1-d*.85)))}
    // öndekiler
    const sn=Math.sin(c.a),cs=Math.cos(c.a);let gap=1e9,gv=0;const bak=(x,z,vx,vz,hl,hw)=>{const dx=x-c.x,dz=z-c.z,l=dx*sn+dz*cs,y=Math.abs(dx*cs-dz*sn);if(l>0&&l<14+c.v*2.6&&y<c.hw+hw+.35+l*.012){const g=l-c.hl-hl;if(g<gap){gap=g;gv=vx*sn+vz*cs}}};
-   for(const o of L)if(o!==c&&o.on)bak(o.x,o.z,o.vur>0?0:Math.sin(o.a)*o.v,o.vur>0?0:Math.cos(o.a)*o.v,o.hl,o.hw);for(const o of[...W.ekDyn,...X.birak()])bak(o.x,o.z,Math.sin(o.a)*o.v,Math.cos(o.a)*o.v,o.hl,o.hw);bak(pc.p.x,pc.p.z,pc.v.x,pc.v.z,pc.c.len/2,pc.c.w/2);if(!drv)bak(px,pz,0,0,.4,.5);for(const y of X.yaya())if(y.on)bak(y.x,y.z,0,0,.4,.35);
+   for(const o of L)if(o!==c&&o.on)bak(o.x,o.z,o.vur>0?0:Math.sin(o.a)*o.v,o.vur>0?0:Math.cos(o.a)*o.v,o.hl,o.hw);for(const o of[...W.ekDyn,...X.birak(),...(X.dorse?.()&&drv?[X.dorse()]:[])])bak(o.x,o.z,Math.sin(o.a)*o.v,Math.cos(o.a)*o.v,o.hl,o.hw);bak(pc.p.x,pc.p.z,pc.v.x,pc.v.z,pc.c.len/2,pc.c.w/2);if(!drv)bak(px,pz,0,0,.4,.5);for(const y of X.yaya())if(y.on)bak(y.x,y.z,0,0,.4,.35);
    if(gap<1e8){const s=Math.max(0,gv),br=Math.sqrt(Math.max(0,s*s+2*4.6*(gap-2.4)));tv=Math.min(tv,br);if(gap<2)tv=0;
     if(w>12&&s<c.hz*18&&gap<34&&!(c.sT>0)){const yan=1-c.k,of=(serit(w,yan)-serit(w,c.k));const tx=c.x-cs*of,tz=c.z+sn*of;if(![...L.filter(o=>o!==c&&o.on),{x:pc.p.x,z:pc.p.z}].some(o=>{const dx=o.x-tx,dz=o.z-tz,l=dx*sn+dz*cs,y=Math.abs(dx*cs-dz*sn);return y<1.9&&l>-22&&l<30})){c.kay=serit(w,c.k)-serit(w,yan)+c.kay;c.k=yan;c.sT=4}}
     if(gap<5&&gv<.6&&c.v<1&&(c.bek+=dt)>2.5){c.bek=-5;if(sesT<0&&hyp(c.x-px,c.z-pz)<32){sesT=2;X.korna(.35)}}}else c.bek=Math.min(0,c.bek);
