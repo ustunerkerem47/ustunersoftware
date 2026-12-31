@@ -69,7 +69,7 @@ const tr = {
     mardin: {
       kind: 'Açık dünya oyunu',
       tagline: 'Mardin sokaklarında bir hikâye.',
-      text: 'Gerçek Mardin haritasında 3B oyun. Cemo’nun yedi görevlik hikâyesini oynayın, direksiyon ve vites kullanarak araç sürün, konakları gezin, çalışıp ev ve arsa alın. İnternetsiz çalışır. Kurarken telefonunuz bilinmeyen kaynak izni isteyebilir.',
+      text: 'Gerçek Mardin haritasında 3B oyun. Cemo’nun on görevlik hikâyesini oynayın, direksiyon ve vites kullanarak araç sürün, Diyarbakır’a ve Nusaybin’e gidin, çalışıp ev ve arsa alın, nakliye şirketi kurun. İnternetsiz çalışır. Kurarken telefonunuz bilinmeyen kaynak izni isteyebilir.',
       status: 'Android · Deneme sürümü',
       open: 'APK indir',
     },
@@ -491,7 +491,7 @@ const en = {
     mardin: {
       kind: 'Open-world game',
       tagline: 'A story in the streets of Mardin.',
-      text: 'A 3D game on the real map of Mardin. Play Cemo’s seven-mission story, drive with a steering wheel and gear stick, visit the stone mansions, then work to buy houses and land. Works offline, in Turkish. Your phone may ask you to allow installs from unknown sources.',
+      text: 'A 3D game on the real map of Mardin. Play Cemo’s ten-mission story, drive with a steering wheel and gear stick, travel to Diyarbakır and Nusaybin, then work to buy houses, land and your own haulage company. Works offline, in Turkish. Your phone may ask you to allow installs from unknown sources.',
       status: 'Android · Trial version',
       open: 'Download APK',
     },
