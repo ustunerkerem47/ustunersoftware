@@ -1,13 +1,13 @@
 plugins { id "com.android.application" }
 android {
     namespace "com.ustunersoftware.mardin"
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId "com.ustunersoftware.mardin"
         minSdk 24
-        targetSdk 34
-        versionCode 9
-        versionName "0.7.0"
+        targetSdk 36
+        versionCode 10
+        versionName "0.7.1"
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
     lint { checkReleaseBuilds false }

@@ -8,6 +8,7 @@
         android:appCategory="game"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
+        android:enableOnBackInvokedCallback="false"
         android:theme="@style/Oyun">
         <activity
             android:name=".MainActivity"

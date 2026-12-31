@@ -5,11 +5,14 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.ValueCallback;
@@ -20,6 +23,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -116,13 +120,25 @@ public class MainActivity extends Activity {
             public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
                 // Bellek yetmezse uygulama çökmesin, oyun kayıttan yeniden açılsın
                 if (v == web) {
+                    ((ViewGroup) web.getParent()).removeView(web);
                     web.destroy();
                     kur();
                 }
                 return true;
             }
         });
-        setContentView(web);
+        // Android 15'ten beri ekran kenardan kenara açılır: çentiğin altına düğme girmesin
+        FrameLayout kok = new FrameLayout(this);
+        kok.setBackgroundColor(Color.BLACK);
+        kok.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        if (Build.VERSION.SDK_INT >= 35) {
+            kok.setOnApplyWindowInsetsListener((v, i) -> {
+                Insets c = i.getInsets(WindowInsets.Type.displayCutout());
+                v.setPadding(c.left, c.top, c.right, c.bottom);
+                return i;
+            });
+        }
+        setContentView(kok);
         tamEkran();
         web.loadUrl("https://" + ALAN + "/index.html");
     }

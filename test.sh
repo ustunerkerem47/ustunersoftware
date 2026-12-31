@@ -24,6 +24,7 @@ echo "basla $B"; [ -n "$B" ] && adb shell input tap $B
 sleep 45; adb exec-out screencap -p > test-cikti/2-oyun.png
 adb shell input tap 1200 540; sleep 15; adb exec-out screencap -p > test-cikti/3-sahne.png
 adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell am start -n $PKG/.MainActivity; sleep 8; adb exec-out screencap -p > test-cikti/4-donus.png
+adb shell input keyevent KEYCODE_BACK; sleep 4; adb exec-out screencap -p > test-cikti/5-geri.png
 adb logcat -d > test-cikti/log.txt; adb logcat -d -s MardinOyun | cut -c1-220 | tail -30
 grep -A12 "FATAL EXCEPTION" test-cikti/log.txt | head -30
 adb shell pidof $PKG || { echo COKTU; exit 1; }

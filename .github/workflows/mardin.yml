@@ -15,9 +15,10 @@ jobs:
         with: { gradle-version: 8.11.1 }
       - name: Derle
         run: |
-          gradle --no-daemon assembleRelease assembleDebug
+          gradle --no-daemon assembleRelease bundleRelease assembleDebug
           mkdir cikti
           cp app/build/outputs/apk/release/app-release-unsigned.apk cikti/imzasiz.apk
+          cp app/build/outputs/bundle/release/app-release.aab cikti/imzasiz.aab
           cp app/build/outputs/apk/debug/app-debug.apk cikti/deneme.apk
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           cp $BT/lib/apksigner.jar cikti/
@@ -31,7 +32,7 @@ jobs:
       - name: Emülatör
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 36
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -44,6 +45,6 @@ jobs:
       - name: Çıktıları dala koy
         if: always()
         run: |
-          mkdir /tmp/c && cp cikti/imzasiz.apk cikti/apksigner.jar /tmp/c/ && cp test-cikti/*.png test-cikti/log.txt /tmp/c/ || true
+          mkdir /tmp/c && cp cikti/imzasiz.apk cikti/imzasiz.aab cikti/apksigner.jar /tmp/c/ && cp test-cikti/*.png test-cikti/log.txt /tmp/c/ || true
           cd /tmp/c && git init -q -b mardin-cikti && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Derleme $GITHUB_SHA" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" mardin-cikti

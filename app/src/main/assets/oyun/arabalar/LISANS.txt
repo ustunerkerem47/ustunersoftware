@@ -4,7 +4,7 @@ passat.json, uzak.json (Passat bölümü)
   "Volkswagen Passat B8", シRuletăシ (dosyada: Passat by Mihai Candrea, sketchfab.com/romanian_guy_0069)
   https://sketchfab.com/3d-models/volkswagen-passat-b8-98c3a29331834026838439c38e5a97e4
   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-  Değişiklik: üçgen sayısı azaltıldı, malzemeler oyuna göre yeniden kuruldu, renk seçilebilir yapıldı.
+  Değişiklik: üçgen sayısı azaltıldı, malzemeler oyuna göre yeniden kuruldu, renk seçilebilir yapıldı, marka logoları ve model yazısı çıkarıldı.
 
 konsept.json, uzak.json (konsept bölümü)
   "Car Concept", Khronos Group glTF Sample Assets; özgün model Unity Fan (CC0)
