@@ -82,7 +82,7 @@ export class Car{
    if(Math.abs(b)>.16)this.tc=Math.min(this.tc,.35)}
   this.v.addScaledVector(F,dt/c.m);const qi=this.q.clone().invert(),wl=this.w.clone().applyQuaternion(qi),ml=M.applyQuaternion(qi);
   wl.x+=ml.x/this.I.x*dt;wl.y+=ml.y/this.I.y*dt;wl.z+=ml.z/this.I.z*dt;wl.multiplyScalar(1-(anyOn?.05:.3)*dt);this.w.copy(wl.applyQuaternion(this.q));
-  this.p.addScaledVector(this.v,dt);const o=new Quaternion(this.w.x*dt/2,this.w.y*dt/2,this.w.z*dt/2,0).multiply(this.q);this.q.set(this.q.x+o.x,this.q.y+o.y,this.q.z+o.z,this.q.w+o.w).normalize();
+  this.p.addScaledVector(this.v,dt);{const g0=this.world.ground(this.p.x,this.p.z).y;if(this.p.y<g0-.9){this.p.y=g0+c.cg+.2;if(this.v.y<0)this.v.y=0}}const o=new Quaternion(this.w.x*dt/2,this.w.y*dt/2,this.w.z*dt/2,0).multiply(this.q);this.q.set(this.q.x+o.x,this.q.y+o.y,this.q.z+o.z,this.q.w+o.w).normalize();
   this.hit=Math.max(0,this.hit-dt*20);this.walls(fw);
  }
  walls(fw){const n=this.c.len>4.8?[1,.33,-.33,-1]:[1,0,-1],k=this.c.len/2-this.c.w*.42;
