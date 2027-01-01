@@ -3,20 +3,20 @@ import {Vector3 as V,Quaternion} from './three.module.min.js';
 const G=9.81,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // Araçlar özgün tasarımdır, gerçek bir marka ya da model değildir. oh: ön çıkıntı (m).
 export const CARS={
- sedan:{name:'Aile sedanı',m:1240,L:2.64,tr:1.5,cg:.52,front:.6,R:.31,tq:[[800,105],[1800,190],[3500,200],[5200,165],[6300,120]],idle:800,red:6200,gears:[3.73,2.05,1.36,1.03,0.82,0.68],fin:4.07,rev:3.55,je:0.14,drag0:14,drag1:0.0042,drive:[1,0],mu:1,cda:.66,len:4.5,w:1.78,h:1.47,oh:.88,spec:'1240 kg, 120 beygir, önden çekişli, 6 ileri. 0-100: 10,1 sn, en yüksek 198 km/sa'},
- hatch:{name:'Hatchback',m:1080,L:2.5,tr:1.47,cg:.52,front:.61,R:.3,tq:[[800,85],[1800,150],[3500,155],[5200,130],[6300,95]],idle:800,red:6200,gears:[3.73,2.05,1.39,1.03,0.8],fin:4.07,rev:3.55,je:0.12,drag0:12,drag1:0.0038,drive:[1,0],mu:.98,cda:.68,len:3.98,w:1.73,h:1.46,oh:.8,spec:'1080 kg, 95 beygir, önden çekişli, 5 ileri. 0-100: 11,1 sn, en yüksek 183 km/sa'},
+ sedan:{name:'Aile sedanı',m:1240,L:2.841,tr:1.524,cg:.52,front:.6,R:0.302,tq:[[800,105],[1800,190],[3500,200],[5200,165],[6300,120]],idle:800,red:6200,gears:[3.73,2.05,1.36,1.03,0.82,0.68],fin:4.07,rev:3.55,je:0.14,drag0:14,drag1:0.0042,drive:[1,0],mu:1,cda:.66,len:4.58,w:1.81,h:1.52,oh:0.847,spec:'1240 kg, 120 beygir, önden çekişli, 6 ileri. 0-100: 10,1 sn, en yüksek 198 km/sa'},
+ hatch:{name:'Hatchback',m:1080,L:2.516,tr:1.568,cg:.52,front:.61,R:0.32,tq:[[800,85],[1800,150],[3500,155],[5200,130],[6300,95]],idle:800,red:6200,gears:[3.73,2.05,1.39,1.03,0.8],fin:4.07,rev:3.55,je:0.12,drag0:12,drag1:0.0038,drive:[1,0],mu:.98,cda:.68,len:4.0,w:1.86,h:1.56,oh:0.803,spec:'1080 kg, 95 beygir, önden çekişli, 5 ileri. 0-100: 11,1 sn, en yüksek 183 km/sa'},
  kombi:{name:'Hafif ticari',m:1390,L:2.72,tr:1.5,cg:.62,front:.57,R:.31,tq:[[800,130],[1600,210],[2800,215],[4000,170],[4800,110]],idle:800,red:4700,gears:[3.91,2.12,1.32,0.92,0.71],fin:3.94,rev:3.8,je:0.2,drag0:20,drag1:0.0075,drive:[1,0],mu:.95,cda:.9,len:4.4,w:1.79,h:1.82,oh:.86,spec:'1390 kg, 95 beygir dizel, önden çekişli, 5 ileri. 0-100: 13,6 sn, en yüksek 166 km/sa'},
- pikap:{name:'Pikap',m:1890,L:3.1,tr:1.56,cg:.68,front:.56,R:.38,tq:[[800,220],[1600,360],[2600,370],[3600,300],[4400,200]],idle:800,red:4300,gears:[4.31,2.33,1.44,1,0.79,0.65],fin:3.9,rev:4.0,je:0.3,drag0:28,drag1:0.011,drive:[.4,.6],mu:.94,cda:1.15,len:5.2,w:1.87,h:1.8,oh:.9,spec:'1890 kg, 150 beygir dizel, dört çeker, 6 ileri. 0-100: 10,8 sn, en yüksek 177 km/sa'},
+ pikap:{name:'Pikap',m:1890,L:3.225,tr:1.667,cg:.68,front:.56,R:0.383,tq:[[800,220],[1600,360],[2600,370],[3600,300],[4400,200]],idle:800,red:4300,gears:[4.31,2.33,1.44,1,0.79,0.65],fin:3.9,rev:4.0,je:0.3,drag0:28,drag1:0.011,drive:[.4,.6],mu:.94,cda:1.15,len:5.14,w:1.96,h:1.69,oh:0.849,spec:'1890 kg, 150 beygir dizel, dört çeker, 6 ileri. 0-100: 10,8 sn, en yüksek 177 km/sa'},
  eski:{name:'Eski sedan',m:1060,L:2.42,tr:1.34,cg:.53,front:.54,R:.3,tq:[[800,92],[2500,126],[3600,132],[5600,119],[6300,98]],idle:850,red:6200,gears:[3.67,2.1,1.36,1,0.86],fin:4.1,rev:3.53,je:0.15,drag0:15,drag1:0.0045,drive:[0,1],mu:.96,cda:.8,len:4.2,w:1.64,h:1.42,oh:.76,spec:'1060 kg, 95 beygir, arkadan itişli, 5 ileri. 0-100: 12,3 sn, en yüksek 172 km/sa'},
  dolmus:{name:'Dolmuş',m:2700,L:3.65,tr:1.7,cg:.82,front:.5,R:.35,tq:[[800,240],[1500,370],[2600,380],[3500,310],[4200,200]],idle:750,red:4100,gears:[5.0,2.6,1.52,1,0.78,0.64],fin:4.3,rev:4.7,je:0.34,drag0:30,drag1:0.012,drive:[0,1],mu:.92,cda:1.9,len:5.9,w:2,h:2.62,oh:.95,spec:'2700 kg, 150 beygir dizel, arkadan itişli, 6 ileri. 0-100: 16,3 sn, en yüksek 147 km/sa'},
- cift:{name:'Çift kabin 4x4',m:2080,L:3.08,tr:1.6,cg:.7,front:.56,R:.4,tq:[[800,240],[1500,400],[2700,420],[3500,345],[4300,230]],idle:780,red:4300,gears:[4.4,2.5,1.5,1,0.78,0.63],fin:3.9,rev:4.0,je:0.3,drag0:29,drag1:0.011,drive:[.4,.6],mu:.94,cda:1.2,len:5.3,w:1.9,h:1.84,oh:.93,spec:'2080 kg, 165 beygir dizel, dört çeker, 6 ileri. Dağ yolu ve konak işleri için.'},
+ cift:{name:'Çift kabin 4x4',m:2080,L:3.225,tr:1.667,cg:.7,front:.56,R:0.383,tq:[[800,240],[1500,400],[2700,420],[3500,345],[4300,230]],idle:780,red:4300,gears:[4.4,2.5,1.5,1,0.78,0.63],fin:3.9,rev:4.0,je:0.3,drag0:29,drag1:0.011,drive:[.4,.6],mu:.94,cda:1.2,len:5.14,w:1.96,h:1.72,oh:0.849,spec:'2080 kg, 165 beygir dizel, dört çeker, 6 ileri. Dağ yolu ve konak işleri için.'},
  makam:{name:'Makam sedanı',m:1510,L:2.8,tr:1.51,cg:.52,front:.58,R:.36,tq:[[800,170],[1700,385],[3300,400],[4200,340],[5000,225]],idle:800,red:4900,gears:[3.77,1.96,1.26,0.88,0.72,0.6],fin:3.95,rev:3.9,je:0.18,drag0:16,drag1:0.005,drive:[1,0],mu:1.03,cda:.62,len:4.775,w:1.88,h:1.41,oh:.873,spec:'1510 kg, 170 beygir dizel, önden çekişli, 6 ileri. İçi de modelli: kamera düğmesiyle direksiyona geç.'},
  konsept:{name:'Konsept spor',m:1420,L:2.64,tr:1.86,cg:.42,front:.45,R:.365,tq:[[800,260],[2200,520],[4500,560],[6500,500],[7600,380]],idle:900,red:7600,gears:[3.4,2.2,1.6,1.24,1,0.82],fin:3.7,rev:3.4,je:0.13,drag0:15,drag1:0.004,drive:[.3,.7],mu:1.22,cda:.6,len:4.14,w:2.1,h:1.09,oh:.904,spec:'1420 kg, 480 beygir, dört çeker, 6 ileri. Direksiyonu ortada, oyunun en hızlı aracı.'},
- arazi:{name:'Ağa arazi aracı',m:2480,L:2.85,tr:1.64,cg:.76,front:.53,R:.41,tq:[[800,300],[1500,590],[2700,610],[3500,500],[4300,330]],idle:720,red:4400,gears:[4.17,2.34,1.52,1.14,0.87,0.69],fin:3.7,rev:3.9,je:0.38,drag0:34,drag1:0.012,drive:[.45,.55],mu:.97,cda:1.35,len:4.95,w:1.98,h:1.9,oh:.9,spec:'2480 kg, 235 beygir dizel, dört çeker, 6 ileri. Konvoyun en önündeki araç.'},
+ arazi:{name:'Ağa arazi aracı',m:2480,L:3.083,tr:1.773,cg:0.8,front:.53,R:0.428,tq:[[800,300],[1500,590],[2700,610],[3500,500],[4300,330]],idle:720,red:4400,gears:[4.17,2.34,1.52,1.14,0.87,0.69],fin:3.7,rev:3.9,je:0.38,drag0:34,drag1:0.012,drive:[.45,.55],mu:.97,cda:1.35,len:4.6,w:2.04,h:1.97,oh:0.692,spec:'2480 kg, 235 beygir dizel, dört çeker, 6 ileri. Konvoyun en önündeki araç.'},
  kamyon:{name:'Kamyon',sir:1,m:11500,L:5,tr:2.05,cg:1.12,front:.42,R:.5,tq:[[600,700],[1100,1180],[1700,1150],[2200,820],[2500,500]],idle:560,red:2400,gears:[7.2,4.1,2.5,1.58,1.08,.8],fin:4.3,rev:7,je:1.6,drag0:70,drag1:.03,drive:[0,1],mu:.84,cda:5,len:8.6,w:2.44,h:3.66,oh:1.3,goz:[.55,2.6,-1.0],kam:12.5,spec:'11,5 ton, 280 beygir dizel, arkadan itişli, 6 ileri.'},
  cekici:{name:'Tır',sir:1,m:17000,L:3.7,tr:2.08,cg:1.1,front:.5,R:.5,tq:[[600,1300],[1000,2250],[1500,2300],[1900,1900],[2300,1100]],idle:540,red:2200,gears:[7.6,4.3,2.6,1.62,1.1,.78],fin:4.1,rev:7.4,je:2.8,drag0:130,drag1:.05,drive:[0,1],mu:.86,cda:6.5,len:5.9,w:2.44,h:3.66,oh:1.35,goz:[.55,2.6,-1.0],kam:20,spec:'Çekici ve 13 metre dorse, 460 beygir dizel, 6 ileri.'}};
 export class Car{
- constructor(id,up,world){this.set(id,up);this.world=world;this.p=new V;this.q=new Quaternion;this.v=new V;this.w=new V;this.wh=[0,1,2,3].map(()=>({w:0,c:0,slip:0,on:false,rot:0,surf:1}));this.gear=1;this.rpm=900;this.we=85;this.tc=1;this.cut=0;this.stall=false;this.start=.7;this.box='oto';this.en=0;this.shift=0;this.steer=0;this.assist=true;this.hit=0}
+ constructor(id,up,world){this.set(id,up);this.world=world;this.p=new V;this.q=new Quaternion;this.v=new V;this.w=new V;this.wh=[0,1,2,3].map(()=>({w:0,c:0,slip:0,on:false,rot:0,surf:1}));this.gear=1;this.rpm=900;this.we=85;this.tc=1;this.cut=0;this.stall=false;this.start=.7;this.box='oto';this.en=0;this.shift=0;this.steer=0;this.assist=true;this.hit=0;this.hm=1;this.cek=0;this.tk=[1,1,1,1];this.darbe=null}
  set(id,up){const c=CARS[id];this.id=id;this.c=c;this.up=up;this.tqk=1+.17*up.engine;this.mu=c.mu*(1+.07*up.tyre);this.bk=1+.18*up.brake;this.ks=1+.22*up.susp;
   this.I=new V(c.m/12*(1.5+c.len**2),c.m/12*(c.w**2+c.len**2),c.m/12*(1.8+c.w**2)*1.1);
   const f=c.L*(1-c.front),r=c.L*c.front;this.at=[[c.tr/2,f],[-c.tr/2,f],[c.tr/2,-r],[-c.tr/2,-r]].map(a=>new V(a[0],0,a[1]))}
@@ -31,7 +31,7 @@ export class Car{
  step(dt,inp){
   const c=this.c,up=new V(0,1,0).applyQuaternion(this.q),fw=new V(0,0,1).applyQuaternion(this.q),vf=this.v.dot(fw),sp=this.v.length();
   // direksiyon: hız arttıkça lastiğin taşıyabileceği açıyla sınırlanır
-  const lim=clamp(Math.atan(c.L*this.mu*G/Math.max(vf*vf,1))+(this.assist?.035:.09),.05,.6),tgt=inp.steer*lim,rate=(Math.abs(tgt)<Math.abs(this.steer)?3.2:1.9)*dt;
+  const lim=clamp(Math.atan(c.L*this.mu*G/Math.max(vf*vf,1))+(this.assist?.035:.09),.05,.6),tgt=clamp(inp.steer*lim+this.cek*Math.min(.055,lim*.5)*clamp(Math.abs(vf)/5,0,1),-.6,.6),rate=(Math.abs(tgt)<Math.abs(this.steer)?3.2:1.9)*dt;
   this.steer+=clamp(tgt-this.steer,-rate,rate);
   let thr=inp.thr,br=inp.br;const auto=this.box==='oto',full=this.box==='tam',RP=9.549;
   if(auto&&inp.dr){if(inp.dr==='R'){if(this.gear>0||!this.gear){if(vf<1.2)this.gear=-1;else thr=0}}else if(this.gear<1){if(vf>-1.2)this.gear=1;else thr=0}}else if(auto){if(this.gear===0)this.gear=1;if(this.gear>0&&br>.1&&vf<.6&&thr<.1)this.gear=-1;else if(this.gear<0&&thr>.1&&vf>-.6)this.gear=1;if(this.gear<0)[thr,br]=[br,thr]}
@@ -48,7 +48,7 @@ export class Car{
   // motor torku: gaz, rölanti denetimi, motor freni, devir kesici
   if(rpm>c.red+80)this.cut=.055;this.cut-=dt;
   let Te=0;if(this.stall){Te=-Math.min(40,this.we*6);if(full&&(inp.clu||0)>.7&&(this.start-=dt)<0){this.stall=false;this.we=c.idle/RP*.9}}
-  else{this.start=.7;const th=this.cut>0?0:thr*this.tc,max=this.torque(clamp(rpm,c.tq[0][0],c.red+200))*this.tqk*clamp((rpm-250)/500,0,1);Te=th*max-(1-th)*(c.drag0+rpm*c.drag1);if(rpm<c.idle*1.02)Te+=clamp((c.idle*1.02-rpm)*.35,0,c.tq[0][1]*.55)+(1-th)*(c.drag0+rpm*c.drag1)}
+  else{this.start=.7;const th=this.cut>0?0:thr*this.tc,max=this.torque(clamp(rpm,c.tq[0][0],c.red+200))*this.tqk*(1-(1-this.hm)*clamp(.2+Math.abs(vf)/9,0,1))*clamp((rpm-250)/500,0,1);Te=th*max-(1-th)*(c.drag0+rpm*c.drag1);if(rpm<c.idle*1.02)Te+=clamp((c.idle*1.02-rpm)*.35,0,c.tq[0][1]*.55)+(1-th)*(c.drag0+rpm*c.drag1)}
   let T=0;if(ratio&&en>.001){let Iw=0;for(let i=0;i<4;i++)Iw+=c.drive[i>>1]*(this.wh[i].Ie||1.1)*2;
    const cap=c.cap*en*(full?en:1),x=this.we+dt*Te/c.je-wg,tc=clamp(x/(dt/c.je+dt*ratio*ratio/Iw+.004),-cap,cap);this.we+=dt*(Te-tc)/c.je;T=tc*ratio*.9}
   else this.we+=dt*Te/c.je;
@@ -69,12 +69,12 @@ export class Car{
    anyOn++;const n=g.n,cp=new V(r.x,g.y-this.p.y,r.z),vp=new V().crossVectors(this.w,cp).add(this.v);
    let N=k*cmp-cd*vp.dot(n)+k*.25*(cmp-oth);if(cmp>.2)N+=k*6*(cmp-.2);N=clamp(N,0,c.m*G*3);
    const a=i<2?this.steer:0,d=fw.clone().applyAxisAngle(up,a);d.addScaledVector(n,-d.dot(n)).normalize();const s=new V().crossVectors(n,d);
-   const vx=vp.dot(d),vy=vp.dot(s),den=Math.max(Math.abs(vx),2),mu=this.mu*g.mu*(1.08-.08*N/(c.m*G/4))*(this.assist?(rear?1.1:.98):1);
+   const vx=vp.dot(d),vy=vp.dot(s),den=Math.max(Math.abs(vx),2),mu=this.mu*this.tk[i]*g.mu*(1.08-.08*N/(c.m*G/4))*(this.assist?(rear?1.1:.98):1);
    const f=x=>Math.sin(1.45*Math.atan(1.88*x)),sy=vy/den/.13;
    const sx0=(h.w*c.R-vx)/den/.1,q0=Math.max(Math.hypot(sx0,sy),1e-4),fx0=mu*N*f(q0)*sx0/q0,dF=mu*N*Math.min(2.72,f(q0)/q0)*c.R/den/.1,Ie=I+dt*c.R*dF;h.Ie=Ie;
    h.w+=dt*(dT-c.R*fx0)/Ie;const b=dt*bt/Ie;h.w-=clamp(h.w,-b,b);
    const sx=(h.w*c.R-vx)/den/.1,q=Math.max(Math.hypot(sx,sy),1e-4),ff=mu*N*f(q)/q;h.slip=sx*.1;h.lat=sy*.13;h.q=q;
-   const W=new V().addScaledVector(n,N).addScaledVector(d,ff*sx-N*(.013+g.drag)*clamp(vx,-1,1)).addScaledVector(s,-ff*sy);
+   const W=new V().addScaledVector(n,N).addScaledVector(d,ff*sx-N*(.013+g.drag+(1-this.tk[i])*.03)*clamp(vx,-1,1)).addScaledVector(s,-ff*sy);
    F.add(W);cp.y+=c.cg*.18;M.add(new V().crossVectors(cp,W));h.rot+=h.w*dt}
   // denge kontrolü: araç direksiyonun istediğinden fazla dönerse savrulmayı keser
   if(this.assist&&anyOn>1){const r=this.w.dot(up),vs=Math.max(Math.abs(vf),.1),cap=.95*this.mu*G/Math.max(vs,3),want=clamp(vf*Math.tan(this.steer)/(c.L*(1+vf*vf/900)),-cap,cap),lt=new V().crossVectors(up,fw),vl=this.v.dot(lt),b=Math.atan2(vl,vs),over=r-want,ex=Math.sign(over)*Math.max(0,Math.abs(over)-.06),hb=inp.hand&&sp>4?.25:1;
@@ -88,6 +88,6 @@ export class Car{
  walls(fw){const n=this.c.len>4.8?[1,.33,-.33,-1]:[1,0,-1],k=this.c.len/2-this.c.w*.42;
   for(const e of n){const off=e*k+this.c.zc,ox=fw.x*off,oz=fw.z*off,h=this.world.push(this.p.x+ox,this.p.z+oz,this.c.w*.5);if(!h)continue;
    {const d=h.sn?Math.min(h.d,.03):h.d;this.p.x+=h.x*d;this.p.z+=h.z*d}const o=h.o,ov=o?(o.vur>0?[o.vx,o.vz]:[Math.sin(o.a)*o.v,Math.cos(o.a)*o.v]):[0,0];if(o&&!this.dokun){this.dokun=o;this.dv={x:this.v.x,z:this.v.z}}const vx=this.v.x+this.w.y*oz-ov[0],vz=this.v.z-this.w.y*ox-ov[1],vn=vx*h.x+vz*h.z;
-   if(vn<0){const rn=oz*h.x-ox*h.z,j=(o?(o.id==='tir'||o.q?.agir)?-1.05:-.6:-1.2)*vn/(1/this.c.m+rn*rn/this.I.y);this.v.x+=h.x*j/this.c.m;this.v.z+=h.z*j/this.c.m;this.w.y=clamp(this.w.y+rn*j/this.I.y*.4,-1.6,1.6);this.v.multiplyScalar(.985);this.hit=Math.max(this.hit,-vn)}}}
+   if(vn<0){const rn=oz*h.x-ox*h.z,j=(o?(o.id==='tir'||o.q?.agir)?-1.05:-.6:-1.2)*vn/(1/this.c.m+rn*rn/this.I.y);this.v.x+=h.x*j/this.c.m;this.v.z+=h.z*j/this.c.m;this.w.y=clamp(this.w.y+rn*j/this.I.y*.4,-1.6,1.6);this.v.multiplyScalar(.985);this.hit=Math.max(this.hit,-vn);if(-vn>2.4&&!(this.darbe?.v>-vn)){const X=ox-h.x*this.c.w*.5,Z=oz-h.z*this.c.w*.5;this.darbe={v:-vn,x:X*fw.z-Z*fw.x,z:X*fw.x+Z*fw.z-this.c.zc,nx:h.x*fw.z-h.z*fw.x,nz:h.x*fw.x+h.z*fw.z}}}}}
 }
 for(const c of Object.values(CARS)){c.cap=Math.max(...c.tq.map(t=>t[1]))*1.7;c.zf=c.L*(1-c.front)+c.oh;c.zr=c.zf-c.len;c.zc=(c.zf+c.zr)/2}

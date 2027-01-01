@@ -16,3 +16,9 @@ otobus.json, ambulans.json
   https://github.com/osrf/gazebo_models
   CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
   Değişiklik: dokular küçültüldü, veri biçimi değiştirildi.
+
+yeni.json
+  "Hatchback", "SUV", "Pickup" (Nate Koenig) ve hibrit sedan ("Prius Hybrid", Ian Chen), Gazebo Model Database
+  https://github.com/osrf/gazebo_models
+  CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  Değişiklik: dokular düzenlendi ve küçültüldü, amblem silindi, renk seçilebilir yapıldı, camlar ayrıldı, yüzey yuvarlatıldı, veri biçimi değiştirildi.

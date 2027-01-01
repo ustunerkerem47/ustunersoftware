@@ -1,6 +1,7 @@
 // Araç gövdeleri: tek parça kabuk + kabin. Tasarımlar özgündür. x: sol, y: yukarı (yerden), z: ileri.
 import * as T from './three.module.min.js';
 import {CARS} from './physics.js';
+import {camM} from './yeniarac.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,sp=(l,z)=>{if(z<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(z<=l[i][0]){const a=l[i-1],b=l[i],t=(z-a[0])/(b[0]-a[0]),s=t*t*(3-2*t);return lerp(a[1],b[1],lerp(t,s,.6))}return l[l.length-1][1]};
 // top: kaput-bel çizgisi, cab: kabin çatısı; konumlar arka (0) - ön (1) oranıdır
 const ST={
@@ -59,22 +60,23 @@ export function build(id,color,lo){const e=spec(id),{c,s,a,b,Per,at,top,bot,pt,s
  // dik ön ve arka camlarda da eşit çözünürlük: istasyonlar profil uzunluğuna göre dağılır
  const arc=[[0,z0]];{let l=0;for(let i=1;i<=400;i++){const z=lerp(z0,z1,i/400),y=lerp(z0,z1,(i-1)/400);l+=Math.hypot(z-y,(hc(z)-hc(y))*roofH);arc.push([l,z])}}const zAt=v=>{const l=v*arc[400][0];let i=1;while(i<400&&arc[i][0]<l)i++;const a0=arc[i-1],b0=arc[i];return lerp(a0[1],b0[1],(l-a0[0])/((b0[0]-a0[0])||1))};
  for(let j=0;j<=CZ;j++)for(let i=0;i<=CU;i++){const v=j/CZ,q=cab(zAt(v),i/CU);CP.push(q[0],q[1],q[2]);CUv.push(v,i/CU)}
- const cabin=geoFrom(CP,CUv,CU+1,true),CW=lo?256:768,CH=lo?128:384,[cc,ck]=canvas(CW,CH),cT=ct(cc);
- const paintCab=col=>{const im=ck.createImageData(CW,CH),d=im.data,C=new T.Color(col).getRGB({r:0,g:0,b:0},T.SRGBColorSpace),bc=[C.r*255,C.g*255,C.b*255],Z=t=>t*c.len-b,kn0=s.cab.find(q=>q[1]>=.93)[0],kn1=[...s.cab].reverse().find(q=>q[1]>=.97)[0],zA=Z(kn0),zB=Z(kn1),vanR=id==='kombi'||id==='dolmus'||id==='pikap'||id==='cift'||id==='arazi';
+ const cabin=geoFrom(CP,CUv,CU+1,true),CW=lo?256:768,CH=lo?128:384,[cc,ck]=canvas(CW,CH),cT=ct(cc),[gc,gk]=lo?[]:canvas(CW,CH),gT=lo?null:ct(gc);
+ const paintCab=col=>{const im=ck.createImageData(CW,CH),d=im.data,gi=lo?null:ck.createImageData(CW,CH),gd=gi?.data,C=new T.Color(col).getRGB({r:0,g:0,b:0},T.SRGBColorSpace),bc=[C.r*255,C.g*255,C.b*255],Z=t=>t*c.len-b,kn0=s.cab.find(q=>q[1]>=.93)[0],kn1=[...s.cab].reverse().find(q=>q[1]>=.97)[0],zA=Z(kn0),zB=Z(kn1),vanR=id==='kombi'||id==='dolmus'||id==='pikap'||id==='cift'||id==='arazi';
   for(let i=0;i<CW;i++){const z=zAt((i+.5)/CW),R=hc(z)*roofH;for(let j=0;j<CH;j++){const t=1-(j+.5)/CH,q=cab(z,t),yy=q[1]-s.belt,xr=Math.abs(q[0])/(Math.min(a*.955,plan(z)*.965)*(1-s.tum*Math.max(0,yy/roofH)**1.3)),o=(j*CW+i)*4;let g=0;const side=xr>.9;
     if(!side&&z>zB+.035&&z<z1-.05&&xr<.87)g=1;else if(!side&&z<zA+(vanR?.02:-.02)&&xr<.82&&yy>.07&&yy<roofH*.84)g=1;
     else if(side&&yy>.045&&yy<Math.min(R-.085,roofH*.84)&&z>Z(s.cab[0][0])+.12){g=1;s.pil.forEach((p,n)=>{const w=n===0?.05:.032;if(Math.abs(z-Z(p)-(n===0?-(yy-.2)*.0:0))<w)g=2});if(id==='kombi'&&z<Z(.36)&&z>Z(.06))g=1;if(z>Z(s.pil[s.pil.length-1])+.03&&id!=='dolmus')g=yy<R-.11?1:g}
-    const v=g===1?[22+yy*26,32+yy*34,40+yy*42]:g===2?[18,20,22]:bc;d[o]=v[0];d[o+1]=v[1];d[o+2]=v[2];d[o+3]=255}}
-  ck.putImageData(im,0,0);cT.needsUpdate=true};
+    if(!lo){gd[o]=gd[o+1]=gd[o+2]=255;gd[o+3]=g===1?255:0}const v=g===1?[22+yy*26,32+yy*34,40+yy*42]:g===2?[18,20,22]:bc;d[o]=v[0];d[o+1]=v[1];d[o+2]=v[2];d[o+3]=g===1&&!lo?0:255}}
+  ck.putImageData(im,0,0);cT.needsUpdate=true;if(!lo){gk.putImageData(gi,0,0);gT.needsUpdate=true}};
  paintShell(color);paintCab(color);
  const wheelG=new T.LatheGeometry([[c.R*.6,-.1],[c.R*.92,-.105],[c.R,-.07],[c.R,.07],[c.R*.92,.105],[c.R*.6,.1]].map(p=>new T.Vector2(p[0],p[1]*(['pikap','dolmus','cift','arazi'].includes(id)?1.25:id==='makam'?1.08:.95))),lo?12:26).rotateZ(-Math.PI/2);
- return{e,shell,sT,cabin,cT,wheelG,paint:q=>{paintShell(q);paintCab(q)}}}
+ return{e,shell,sT,cabin,cT,gT,wheelG,paint:q=>{paintShell(q);paintCab(q)}}}
 const rimT={};function rim(k){if(rimT[k])return rimT[k];const[c,q]=canvas(256,256);q.translate(128,128);q.fillStyle='#17191b';q.beginPath();q.arc(0,0,128,0,7);q.fill();const al=k===3?'#9aa0a5':k===4?'#aab0b4':'#c9ced2';q.strokeStyle=al;q.lineWidth=12;q.beginPath();q.arc(0,0,118,0,7);q.stroke();
  const n=[5,10,8,6,0,6,14,8][k];if(k===4||k===2){q.fillStyle=al;q.beginPath();q.arc(0,0,110,0,7);q.fill();q.fillStyle='#24272a';for(let i=0;i<8;i++){q.save();q.rotate(i*Math.PI/4);q.beginPath();q.arc(76,0,k===4?13:17,0,7);q.fill();q.restore()}if(k===4){q.fillStyle='#d9dde0';q.beginPath();q.arc(0,0,48,0,7);q.fill()}}
  else for(let i=0;i<n;i++){q.save();q.rotate(i*Math.PI*2/n);q.fillStyle=al;q.beginPath();q.moveTo(14,-15);q.lineTo(116,n>8?-7:-16);q.lineTo(116,n>8?7:16);q.lineTo(14,15);q.fill();q.fillStyle='rgba(0,0,0,.22)';q.fillRect(20,2,94,n>8?4:9);q.restore()}
  q.fillStyle='#e2e5e7';q.beginPath();q.arc(0,0,20,0,7);q.fill();q.fillStyle='#53585c';for(let i=0;i<5;i++){q.beginPath();q.arc(Math.cos(i*1.257)*13,Math.sin(i*1.257)*13,2.6,0,7);q.fill()}return rimT[k]=ct(c)}
 export function model(id,color){const c=CARS[id],s=ST[id],m=build(id,color,false),{e}=m,g=new T.Group,b=new T.Group;b.position.set(0,-c.cg,c.zc);g.add(b);
- const mat=(map,sh=90)=>new T.MeshPhongMaterial({map,shininess:sh,specular:'#666',envMap:env,combine:T.MixOperation,reflectivity:.13,side:T.DoubleSide});b.add(new T.Mesh(m.shell,mat(m.sT)));const cm=mat(m.cT,140);cm.reflectivity=.2;b.add(new T.Mesh(m.cabin,cm));
+ const mat=(map,sh=90)=>new T.MeshPhongMaterial({map,shininess:sh,specular:'#666',envMap:env,combine:T.MixOperation,reflectivity:.13,side:T.DoubleSide});b.add(new T.Mesh(m.shell,mat(m.sT)));const cm=mat(m.cT,140);cm.reflectivity=.2;cm.alphaTest=.5;const kab=new T.Mesh(m.cabin,cm),cmT=camM({map:m.gT,alphaTest:.3}),camG=new T.Mesh(m.cabin.clone(),cmT);camG.renderOrder=2;const gov=new T.Mesh(m.shell,b.children[0].material);b.children[0].removeFromParent();b.add(gov,kab,camG);
+ const ickoy=()=>{const k0=s.cab[0][0]*c.len-e.b,k1=s.cab[s.cab.length-1][0]*c.len-e.b,y=s.belt+.085,zs=s.pil[s.pil.length-1]*c.len-e.b,d2=new T.MeshPhongMaterial({color:'#4a4d50',shininess:16}),kol=new T.MeshPhongMaterial({color:id==='eski'?'#6b5a45':'#2d3238',shininess:10});box(d2,c.w*.8,.03,(k1-k0)*.86,0,y-.02,(k0+k1)/2-.06);const sira=id==='dolmus'?[0,-.95,-1.8,-2.65]:id==='kombi'?[0]:[0,-.92];for(const q of sira)for(const x of[.36,-.36]){const h=Math.min(.34,c.h-y-.3),a=box(kol,.5,h,.12,x,y+h*.4,zs-.74+q);a.rotation.x=-.16;box(kol,.25,.12,.08,x,y+h*.9+.07,zs-.8+q)}box(d2,c.w*.78,.1,.3,0,y-.01,zs+.1);const t=new T.Mesh(new T.TorusGeometry(.17,.014,8,28),d2);t.position.set(.36,y+.08,zs-.16);t.rotation.order='YXZ';t.rotation.x=-.35;b.add(t);return t};
  const dark=new T.MeshPhongMaterial({color:'#141618',shininess:12}),box=(q,w,h,d,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),q);o.position.set(x,y,z);b.add(o);return o};
  box(dark,c.w-.5,.34,c.len*.9,0,s.clr+.2,0);for(const z of[e.zf,e.zr])box(dark,c.w-.42,.3,c.R*2.1,0,c.R*1.25,z);
  // lambalar gövdeye oturan yüzeylerdir
@@ -100,7 +102,7 @@ export function model(id,color){const c=CARS[id],s=ST[id],m=build(id,color,false
  if(id==='makam'){for(const d of[1,-1])for(const q of[.3])box(krom,.09,.045,.1,d*q*w,.26,-e.b*.985)}
  if(id==='dolmus'){const[tc,k]=canvas(512,96);k.fillStyle='#f5f2e6';k.fillRect(0,0,512,96);k.fillStyle='#17479e';k.font='800 58px "Arial Narrow",Arial';k.textAlign='center';k.fillText('Yenişehir - Eski Mardin',256,68,490);const t=box(new T.MeshBasicMaterial({map:ct(tc)}),1.3,.24,.05,0,c.h+.08,e.b*.5);box(dark,1.36,.3,.03,0,c.h+.08,e.b*.5-.05)}
  const rm=new T.MeshPhongMaterial({map:rim(s.rim),shininess:60}),wh=[0,1,2,3].map(i=>{const h=new T.Group,q=new T.Group,t=new T.Mesh(m.wheelG,dark),wd=['pikap','dolmus','cift','arazi'].includes(id)?.123:id==='makam'?.104:.092;q.add(t);for(const d of[1,-1]){const f=new T.Mesh(new T.CircleGeometry(c.R*.66,26).rotateY(d*Math.PI/2),rm);f.position.x=d*wd;q.add(f)}h.add(q);h.spin=q;g.add(h);return h});
- return{g,wh,stops:[stop],paint:col=>{m.paint(col);b.traverse(o=>{if(o.name==='ayna'&&o.material!==dark)o.material.color.set(col)})}}}
+ const dz=ickoy();return{g,b,wh,cam:[camG],boyali:[gov,kab],yon:a=>dz.rotation.z=-a*6,goz:new V3(.36,Math.min(c.h-.24,s.belt+.47),s.pil[s.pil.length-1]*c.len-e.b-.66+c.zc),icerde:v=>cmT.opacity=v?.1:.55,stops:[stop],paint:col=>{m.paint(col);b.traverse(o=>{if(o.name==='ayna'&&o.material!==dark)o.material.color.set(col)})}}}
 // park etmiş araçlar için hafif, tek seferde çizilen sürüm
 export function parkedParts(id){const c=CARS[id],m=build(id,'#ffffff',true),lm=t=>new T.MeshPhongMaterial({map:t,shininess:80,specular:'#555',side:T.DoubleSide}),pos=[],nor=[],put=(g,x,z)=>{const q=g.toNonIndexed(),p=q.attributes.position,n=q.attributes.normal;for(let i=0;i<p.count;i++){pos.push(p.getX(i)+x,p.getY(i)+c.R,p.getZ(i)+z);nor.push(n.getX(i),n.getY(i),n.getZ(i))}};
  const disk=new T.CylinderGeometry(c.R,c.R,.2,12).rotateZ(Math.PI/2);for(const z of[m.e.zf,m.e.zr])for(const x of[c.tr/2,-c.tr/2])put(disk,x,z);put(new T.BoxGeometry(c.w-.45,.4,c.len*.86).translate(0,ST[id].clr+.24-c.R,0),0,0);

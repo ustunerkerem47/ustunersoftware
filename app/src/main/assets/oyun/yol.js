@@ -1,6 +1,7 @@
 // Şehirlerarası yollar ve komşu şehirler. Haritanın kenarından kesintisiz devam eder.
 // Tabeladaki 1 km, oyunda 278 metredir: saatte 100 ile giderken dakikada 6 km yol alırsın.
 import * as T from './three.module.min.js';
+import {suM} from './gorsel.js';let nehirM=null;
 export const KM=1000/3.6,OL=3.6;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},hyp=Math.hypot;
 const DS=8,CH=240,HW=9,W0=560;
@@ -91,7 +92,7 @@ function dilim(r,n){const s0=n*CH,O=nokta(r,s0+CH/2),oy=ry(r,s0+CH/2),G=new T.Gr
   for(let j=0;j<NR;j++)for(let i=0;i<NC-1;i++){const a=j*NC+i,b=a+NC;I.push(a,b,a+1,a+1,b,b+1)}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const nn=g.attributes.normal;for(const j of[0,NR])for(let i=0;i<NC;i++){const s=s0+j*DS,d=cols[i],e=6,[x,z,a]=nokta(r,s,d),H=(p,q)=>{const[X,Z]=nokta(r,p,q);return hSD(r,p,q,X,Z)};const gx=(H(s,d+e)-H(s,d-e))/(2*e),gs=(H(s+e,d)-H(s-e,d))/(2*e),vx=-(gx*Math.cos(a)+gs*Math.sin(a)),vz=-(-gx*Math.sin(a)+gs*Math.cos(a)),l=hyp(vx,1,vz);nn.setXYZ(j*NC+i,vx/l,1/l,vz/l)}
   const m=new T.Mesh(g,zt);m.receiveShadow=false;G.add(m)}
- const k=new Kut,kb=G.kb=new Kut,cA=rgb('#4a4c50'),cK=rgb('#d3cbb8'),cL=rgb('#f4f2ea'),cM=rgb('#8b9464'),cP=rgb('#b9ae98'),cS=rgb('#e9c341');
+ const k=new Kut,kb=G.kb=new Kut,cA=rgb('#4d4c4b'),cK=rgb('#d3cbb8'),cL=rgb('#f4f2ea'),cM=rgb('#8b9464'),cP=rgb('#b9ae98'),cS=rgb('#e9c341');
  const strip=(sa,sb,u,v,dy,c)=>{const F=(s,d)=>{const[x,z]=nokta(r,s,d);return L(x,ry(r,s)+dy,z)};k.quad([F(sa,u),F(sb,u),F(sb,v),F(sa,v)],[0,1,0],c)};
  // ana yol
  const agiz=s=>r.yer.some(c=>c.cap.some(q=>Math.abs(q-s)<7));
@@ -105,7 +106,7 @@ function dilim(r,n){const s0=n*CH,O=nokta(r,s0+CH/2),oy=ry(r,s0+CH/2),G=new T.Gr
  for(const c of r.yer)for(const s of c.cap)if(s>=s0&&s<s0+CH){for(const e of[1,-1])for(let u=9;u<c.W-2;u+=12){const v=Math.min(c.W-2,u+12);strip(s-4.5,s+4.5,Math.min(e*u,e*v),Math.max(e*u,e*v),.04,cA);if(u>10)strip(s-.07,s+.07,Math.min(e*u,e*(u+5)),Math.max(e*u,e*(u+5)),.06,cL)}for(const e of[1,-1])for(let i=0;i<7;i++)strip(s-6.6,s-5.2,e*(1.8+i*1.05)-.27,e*(1.8+i*1.05)+.27,.064,cL)}
  for(const c of r.yer)for(const p of c.par)for(const e of[1,-1])for(let j=0;j<CH/DS;j++){const a=s0+j*DS;if(a>=c.cap[0]&&a<c.cap[c.cap.length-1])strip(a,a+DS,e*p-3.75,e*p+3.75,.035,cA)}
  // nehir
- for(const v of r.nehir)if(v>=s0&&v<s0+CH){const y=ry(r,v),w=rgb('#3f7f8c');for(const e of[1,-1]){const D=[];for(let i=0;i<=12;i++){const d=e*(9+i*46);D.push([d,-Math.sin(d/90)*14*sm(30,140,Math.abs(d))])}for(let i=0;i<12;i++){const P=[[v+D[i][1]-42,D[i][0]],[v+D[i][1]+42,D[i][0]],[v+D[i+1][1]+42,D[i+1][0]],[v+D[i+1][1]-42,D[i+1][0]]].map(([s,d])=>{const[x,z]=nokta(r,s,d);return L(x,y-7.6,z)});k.quad(e>0?P:P.reverse(),[0,1,0],w)}}
+ for(const v of r.nehir)if(v>=s0&&v<s0+CH){const y=ry(r,v),nh=[];for(const e of[1,-1]){const D=[];for(let i=0;i<=12;i++){const d=e*(9+i*46);D.push([d,-Math.sin(d/90)*14*sm(30,140,Math.abs(d))])}for(let i=0;i<12;i++){const P=[[v+D[i][1]-42,D[i][0]],[v+D[i][1]+42,D[i][0]],[v+D[i+1][1]+42,D[i+1][0]],[v+D[i+1][1]-42,D[i+1][0]]].map(([s,d])=>{const[x,z]=nokta(r,s,d);return L(x,y-7.6,z)});nh.push(e>0?P:P.reverse())}}{const g=new T.BufferGeometry,q=[];for(const[a,b,c,d]of nh)q.push(...a,...b,...c,...a,...c,...d);g.setAttribute('position',new T.Float32BufferAttribute(q,3));const m=new T.Mesh(g,nehirM??=suM('#3d6a5c',9,.05));m.frustumCulled=false;G.add(m)}
    // on gözlü taş köprü: kemer ayakları
    for(const e of[1,-1])for(let i=-5;i<=5;i++){const[x,z,a]=nokta(r,v+i*8,e*10.2);k.box(...L(x,y-10,z),1.5,8.4,2.2,a,'#6e675a');for(let q=0;q<4&&i<5;q++){const t=(q+.5)/4,[X,Z,A]=nokta(r,v+i*8+t*8,e*9.95);k.box(...L(X,y-1.9+Math.abs(t-.5)*-2.2,Z),.8,1.9+Math.abs(t-.5)*2.2,2.05,A,'#7d7565')}}}
  // yol kenarı: direkler, tabelalar, ağaçlar
